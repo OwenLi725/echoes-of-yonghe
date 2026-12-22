@@ -2,7 +2,7 @@
   "name": "echoes-of-yonghe",
   "version": "3.25.1",
   "description": "Echoes of Yonghe (雍和拾音) — an offline-first 3D interactive Beijing temple sanctuary, procedural Web Audio musical garden, and four-season walk built with Three.js and TypeScript.",
-  "author": "OIK",
+  "author": "OlK",
   "license": "MIT",
   "homepage": "https://owenli725.github.io/echoes-of-yonghe/",
   "repository": {

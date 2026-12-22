@@ -6,7 +6,7 @@
 
 **一座运行在浏览器里的 3D 东方庭院、零外链实时合成国风音景与四季漫游小世界。**
 
-*Created & Open-Sourced by **OIK***
+*Created & Open-Sourced by **OlK***
 
 [![Play Online](https://img.shields.io/badge/Play%20Online-GitHub%20Pages-b53823?style=for-the-badge)](https://owenli725.github.io/echoes-of-yonghe/)
 [![Download Offline HTML](https://img.shields.io/badge/Download-Single--File%20HTML-1c4f46?style=for-the-badge)](https://github.com/OwenLi725/echoes-of-yonghe/releases/latest)
@@ -181,7 +181,7 @@ echoes-of-yonghe/
 
 ## Credits, References & Licenses · 致谢与开源协议
 
-- **Project Code**: Released under the **[MIT License](LICENSE)** — Copyright © 2026 **OIK**.
+- **Project Code**: Released under the **[MIT License](LICENSE)** — Copyright © 2026 **OlK**.
 - **Third-Party Components & Licenses** (full texts in [THIRD_PARTY.txt](THIRD_PARTY.txt)):
   - **Three.js** (`0.187.0`) — MIT License
   - **KayKit Character Pack: Adventurers 1.0** by Kay Lousberg (adapted character rigs) — CC0 1.0 Universal
@@ -192,5 +192,5 @@ echoes-of-yonghe/
 ---
 
 <div align="center">
-  <sub>If you enjoyed wandering the courtyard, consider giving this repo a ⭐ — <b>OIK</b></sub>
+  <sub>If you enjoyed wandering the courtyard, consider giving this repo a ⭐ — <b>OlK</b></sub>
 </div>
