@@ -1,0 +1,168 @@
+/* Leave room for the fingertip inside the button's own border.
+   The printed seal stays aligned to the adjacent zone name. */
+.ys-hud button.ys-seal{
+  --rim:7px;
+  box-sizing:content-box;border:var(--rim) solid transparent;padding:0;
+  margin:calc(-1 * var(--rim));border-radius:calc(5px + var(--rim));
+  min-inline-size:0;min-block-size:0;position:relative;z-index:1;
+  background:#a83825 padding-box;color:#ffefcd
+}
+.ys-hud button.ys-seal:hover{background-color:#bd4a2e}
+.ys-hud button.ys-seal:focus-visible{outline:2px solid #ffd391;outline-offset:-3px}
+html:has(.fs-frame[open]) :is(.ys-hud,.ys-peer-tag,.ys-hear,.ys-world-label,.ys-spark-float){visibility:hidden!important}
+dialog.fs-frame{
+  --paper:#ffe6ae;--frame:#17433d;
+  --trim:#d3ad6f;--wash:#fff0c816;
+  border:0;background:transparent;box-shadow:none;padding:0;
+  position:fixed;inset:auto 0 max(env(safe-area-inset-bottom),17px);margin:0 auto;
+  width:max-content;max-width:calc(100vw - 28px);max-height:calc(100dvh - 26px);
+  color:#fff1cf;font:500 15px/1.26 var(--ys-font-serif);overflow:visible;
+}
+.fs-frame::backdrop{background:linear-gradient(0deg,#0b171c75,transparent min(260px,41vh))}
+.fs-frame [hidden]{display:none!important}
+.fs-frame :is(button,a){
+  font-family:inherit;line-height:1.26;letter-spacing:.055em;
+  font-size:14px;cursor:pointer;white-space:nowrap;min-inline-size:0;min-block-size:38px;
+  color:inherit;border:1px solid #e7c18680;background:var(--wash);padding-inline:13px;border-radius:6px;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box
+}
+.fs-frame :is(button,a):not([data-season]):not([aria-pressed=true]):hover{background:#f9da8f26;color:#fff4d5;border-color:#ffc177}
+.fs-frame :is(button,a):focus-visible{outline:2px solid #ffc765;outline-offset:3px}
+.fs-frame button[disabled]{opacity:.64;cursor:progress}
+.fs-frame .fs-rail,.fs-frame footer{
+  display:grid;align-items:center;column-gap:13px;row-gap:11px;
+  background:linear-gradient(108deg,#113835fa,#153932f7 62%,#122924f9);
+  border:1px solid var(--trim);box-shadow:0 6px 26px #0e171c45,inset 0 0 0 3px #162c27,inset 0 0 0 4px #cca76559;
+  padding:12px 15px;border-radius:13px;
+}
+.fs-rail{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"title tiles actions exit" "message message message message"}
+.fs-rail:not([aria-busy]):has(.fs-status:empty){grid-template-areas:"title tiles actions exit"}
+.fs-rail header{grid-area:title;text-align:center;padding-inline:5px}
+.fs-rail h2{color:#ffebbe;font-size:19px;letter-spacing:.139em;margin:0;font-weight:600}
+.fs-rail header span{display:block;color:#e3c18c;font-size:13px;letter-spacing:.1em;margin-top:3px}
+.fs-frame .fs-exit{grid-area:exit;min-width:37px;width:37px;height:37px;border-radius:50%;font:400 22px/1 sans-serif;padding:0}
+.fs-rail .season-tiles{grid-area:tiles;width:min(511px,43vw);max-width:100%;padding:0;gap:7px;container-type:inline-size}
+.fs-frame .season-tiles [data-season]{min-inline-size:0;color:#3b2a1c;letter-spacing:.012em;min-block-size:53px;padding:3px 4px}
+.fs-frame .season-tiles button svg{width:37px}
+.fs-frame .season-tiles [data-season]:hover{filter:brightness(1.06);border-color:#b5662b}
+.fs-frame .season-tiles button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #962f20,inset 0 0 0 3px #ffedc9,0 0 0 2px #e8ba73}
+.fs-rail nav{grid-area:actions;display:flex;align-items:center;gap:9px}
+.fs-frame nav button{min-block-size:46px}
+.fs-frame .fs-make{gap:7px}
+.fs-frame .fs-make svg{width:22px;height:22px;fill:none;stroke:var(--paper);stroke-width:1.57;stroke-linejoin:round}
+.fs-frame :is(.fs-stay,.fs-download a){color:#fff3dd;border-color:#d9af72;background:linear-gradient(115deg,#ab422e,#892c1d)}
+.fs-frame :is(.fs-stay,.fs-download a):hover{background:#b24b2c;color:white}
+.fs-status{grid-area:message;margin:0;text-align:center;color:#ffdfa8}
+.fs-status:empty{display:none}
+dialog.fs-frame.fs-mounted{inset:0;margin:auto;max-width:100vw}
+dialog.fs-mounted::backdrop{background:#091311dd}
+.fs-proof{display:grid;gap:17px;justify-items:center;justify-content:center}
+.fs-print{display:grid;place-items:center}
+.fs-print canvas{
+  max-width:min(94vw,calc(100vw - 16px));max-height:calc(100dvh - 128px);
+  display:block;object-fit:contain;filter:drop-shadow(0 13px 15px #06080463)
+}
+.fs-frame footer{display:flex;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+.fs-switch{display:flex;align-items:center;gap:5px}
+.fs-switch [aria-pressed=true]{color:#193d35;background:var(--paper);border-color:#f8cc83}
+.fs-download{min-width:85px;text-align:center}
+@media(max-width:1000px){
+  .fs-frame .fs-rail{grid-template-areas:"title tiles exit" "actions actions actions" "message message message";grid-template-columns:auto 1fr auto}
+  .fs-frame .fs-rail:has(.fs-status:empty){grid-template-areas:"title tiles exit" "actions actions actions"}
+  .fs-rail .season-tiles{width:min(490px,63vw)}
+  .fs-rail nav button{min-block-size:39px;flex:1}
+}
+@media(max-width:720px){
+  .fs-frame .fs-rail{grid-template-areas:"title exit" "tiles tiles" "actions actions" "message message";grid-template-columns:1fr auto}
+  .fs-frame .fs-rail:has(.fs-status:empty){grid-template-areas:"title exit" "tiles tiles" "actions actions"}
+  .fs-rail header{display:flex;align-items:center;gap:12px}
+  .fs-rail header h2{font-size:17px}
+  .fs-rail header span{margin:0}
+  .fs-rail .season-tiles{width:min(464px,calc(100vw - 52px))}
+  .fs-frame .fs-rail{padding:9px 12px 12px;gap:8px}
+  .fs-frame .fs-rail .season-tiles button{flex-direction:column;min-height:64px;gap:4px;padding-block:4px;font-size:13px}
+  .fs-frame .fs-rail .season-tiles svg{width:33px}
+  .fs-frame footer{gap:8px;padding:10px}
+  .fs-frame footer :is(button,a){font-size:13px;letter-spacing:.02em;padding-inline:8px;min-height:39px}
+}
+@media(max-width:374px){
+  .fs-frame .fs-rail .season-tiles button{font-size:12px;letter-spacing:0;padding-inline:1px}
+  .fs-frame footer{gap:5px;padding:9px 8px}
+  .fs-frame footer :is(button,a){padding-inline:5px}
+  .fs-frame .fs-download{min-width:68px}
+}
+@media(max-height:500px){
+  dialog.fs-frame{bottom:max(env(safe-area-inset-bottom),8px);max-width:calc(100vw - 16px)}
+  .fs-frame .fs-rail,.fs-frame .fs-rail:has(.fs-status:empty){
+    grid-template-columns:1fr auto auto;grid-template-areas:"tiles actions exit";gap:9px;padding:9px 11px
+  }
+  .fs-frame .fs-rail:has(.fs-status:not(:empty)){
+    grid-template-areas:"tiles actions exit" "message message message"
+  }
+  .fs-rail header{display:none}
+  .fs-frame .fs-rail .season-tiles{width:min(454px,calc(100vw - 274px));gap:7px}
+  .fs-frame .fs-rail .season-tiles button{flex-direction:row;min-height:44px;gap:2px;font-size:12px}
+  .fs-frame .fs-rail .season-tiles button svg{width:28px}
+  .fs-frame .fs-rail nav button{padding-inline:8px;min-block-size:42px}
+  .fs-frame .fs-rail .fs-make svg{display:none}
+  .fs-frame .fs-proof{gap:8px}
+  .fs-frame footer{gap:8px;padding:8px}
+  .fs-frame .fs-print canvas{max-height:calc(100dvh - 83px)}
+}
+@media(max-height:500px) and (max-width:663px){
+  .fs-frame .fs-rail .season-tiles button svg{display:none}
+}
+@media(max-height:500px) and (max-width:510px){
+  .fs-frame .fs-rail,.fs-frame .fs-rail:has(.fs-status:empty){
+    grid-template-columns:1fr auto;grid-template-areas:"tiles exit" "actions actions"
+  }
+  .fs-frame .fs-rail:has(.fs-status:not(:empty)){grid-template-areas:"tiles exit" "actions actions" "message message"}
+  .fs-frame .fs-rail .season-tiles{width:min(340px,calc(100vw - 92px))}
+}
+
+@media (min-height:501px) and (max-height:786px) and (max-width:560px){
+  dialog.fs-frame{bottom:max(env(safe-area-inset-bottom),9px);max-width:calc(100vw - 14px)}
+  .fs-frame .fs-rail,.fs-frame .fs-rail:has(.fs-status:empty){
+    grid-template-columns:1fr auto;grid-template-areas:"tiles exit" "actions actions";
+    gap:7px;padding:8px 10px 10px
+  }
+  .fs-frame .fs-rail:has(.fs-status:not(:empty)){
+    grid-template-areas:"tiles exit" "actions actions" "message message"
+  }
+  .fs-rail header{
+    position:fixed;inset:max(env(safe-area-inset-top),12px) auto auto 50%;transform:translateX(-50%);
+    width:max-content;max-width:90vw;white-space:nowrap;gap:14px;padding:7px 15px;border:1px solid #d5b57796;
+    background:#112d2bd9;box-shadow:0 3px 14px #23191333;border-radius:22px
+  }
+  .fs-rail header h2{font-size:15px;white-space:nowrap}
+  .fs-frame .fs-rail .season-tiles{width:min(380px,calc(100vw - 86px));gap:5px}
+  .fs-frame .fs-rail .season-tiles button{
+    min-height:44px;min-block-size:44px;gap:1px;flex-direction:row;padding:1px
+  }
+  .fs-frame .fs-rail .season-tiles button svg{display:none}
+}
+@media (min-height:501px) and (max-height:786px) and (min-width:440px) and (max-width:560px){
+  .fs-frame .fs-rail .season-tiles button svg{display:block;width:25px}
+}
+
+.fs-frame .fs-gesture{
+  position:fixed;inset:max(env(safe-area-inset-top),18px) max(env(safe-area-inset-right),18px) auto auto;
+  padding-inline:10px 15px;min-height:43px;gap:6px;border-radius:22px;
+  color:#ffeaba;background:#123a33ed;border-color:#e3bf83;
+  box-shadow:0 3px 14px #23191333,inset 0 0 0 3px #162c27,inset 0 0 0 4px #cca76559
+}
+.fs-frame .fs-gesture svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fs-frame .fs-gesture[aria-pressed=true]{background:#8c3022f7;box-shadow:0 3px 14px #23191333,inset 0 0 0 3px #892f23,inset 0 0 0 4px #efc5809e}
+.fs-frame button.fs-gesture:not([data-season]):not([aria-pressed=true]):hover{background:#27564b}
+@media (max-width:560px){
+  .fs-frame .fs-gesture{top:max(env(safe-area-inset-top),11px);right:max(env(safe-area-inset-right),11px);min-height:38px}
+}
+@media (min-height:501px) and (max-height:786px) and (max-width:560px){
+  .fs-frame .fs-rail header{left:max(env(safe-area-inset-left),11px);transform:none}
+  .fs-frame .fs-rail header h2{font-size:14px}
+}
+@media (max-width:366px){
+  .fs-frame .fs-gesture{font-size:13px;padding-inline:8px 11px;gap:3px}
+  .fs-frame .fs-gesture svg{width:22px}
+  .fs-frame .fs-rail header{gap:7px;padding-inline:10px}
+}

@@ -1,0 +1,48 @@
+import {visit}from "./compiledCourt.mjs";
+import assert from'node:assert/strict';
+await visit("duetDoors","1392,391,568,320",async({p,width,touch,dir,shot,wait})=>{
+ const el=p.locator('dialog.yw-willow');
+ const btn=k=>el.locator('[data-qin='+k+']');
+ p.setDefaultTimeout(12500);
+ await p.evaluate(()=>{window.s=window.__yongheSanctuary.stage;s.teleportTo(-30,24.51,true);s.setOrbit(0,.17,6.41)});
+ await wait(722);await shot("deck");
+ assert.equal(await p.evaluate(()=>s.nearbyStationId),'st_willow_jetty');
+ await p.keyboard.press("e");
+ const invite=p.locator('.yw-invite'),field=p.locator("#ys-wish-input");
+ await field.waitFor();assert.equal(await field.inputValue(),"");
+ await invite.waitFor();await wait(481);await shot('wish');
+ await field.fill("仅用于此页测试");
+ assert(!(await invite.isVisible()));
+ await invite.evaluate(b=>b.click());
+ assert.equal(await field.inputValue(),"仅用于此页测试");
+ await field.fill("");await invite.click();await el.waitFor();await wait(481);await shot("play");
+ await btn("leave").click();await wait(315);
+ const v=await p.evaluate(()=>[s.playerX,s.playerZ]);
+ assert(Math.hypot(v[0]+30,v[1]-24.51)<.01);
+ await p.evaluate(()=>s.findResident("falun_musician",false));
+ const duet=p.locator("[data-duet]");
+ await duet.waitFor();await wait(719);await shot("talk");
+ await p.getByText("听她吹笛",{exact:true}).click();
+ await wait(870);await shot("listen");
+ await p.getByText("去敲铃",{exact:true}).waitFor();await wait(271);await shot("after");
+ const checks=await p.evaluate(()=>Array.from(document.querySelectorAll(".yc-lesson button"),b=>{
+ const r=b.getBoundingClientRect();return b===document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?b.textContent:"MISS_"+b.textContent
+ }));
+ assert.deepEqual(checks,["合十辞别","再听","一起合奏","去敲铃"]);
+ await duet.click();await el.waitFor();await wait(371);await shot("joined");
+ await p.keyboard.press("Escape");await wait(466);await shot("outside");
+ assert.equal(await p.locator("dialog[open]").count(),0);
+ await p.evaluate(()=>s.teleportTo(0,-36,true,"main_hall_sutra"));
+ await wait(311);
+ await p.keyboard.press("j");
+ assert.equal(await el.count(),0,"the singing bowl must not launch a duet");
+ await p.keyboard.press("q");await el.waitFor();await btn("leave").click();await wait(239);
+ await p.evaluate(()=>s.teleportTo(-30,24.51,true));
+ await wait(416);
+ await p.keyboard.press("e");await invite.waitFor();await field.focus();
+ await p.keyboard.type("eqj");
+ assert.equal(await field.inputValue(),"eqj");
+ assert.equal(await el.count(),0);
+ await p.locator("#ys-wish-cancel").click();
+ console.log("PASS",width,"landing, letter, return, lesson, chime, shortcuts");
+},true);

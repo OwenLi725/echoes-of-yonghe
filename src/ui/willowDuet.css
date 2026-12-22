@@ -1,0 +1,187 @@
+.ys-dialog .yw-invite{
+  appearance:none;font:14px/1.2 var(--ys-font-serif),serif;padding:7px 12px;color:#ffe9b2;
+  background:#21433c;border:1px solid #ccaf70;border-radius:20px;cursor:pointer;white-space:nowrap
+}
+.ys-dialog .yw-invite[hidden]{display:none}
+dialog.ys-dialog[data-mode=wish]:has(.yw-invite) .ys-dialog-head{gap:7px}
+dialog.ys-dialog[data-mode=wish]:has(.yw-invite) .ys-dialog-title{font-size:clamp(16px,4.6vw,22px);white-space:nowrap;letter-spacing:.055em}
+@media(max-width:362px){
+  dialog.ys-dialog[data-mode=wish]:has(.yw-invite) .ys-dialog-title::before{display:none}
+}
+.yc-lesson:has([data-duet]){gap:7px}
+dialog.ys-dialog .yc-lesson:has([data-duet]) button{padding-inline:13px}
+dialog.ys-dialog .yc-lesson button[data-duet]{color:#fff3cb;background:#285449;border-color:#26473a}
+@media(max-width:585px),(max-height:412px){
+  .yc-lesson:has([data-duet]){gap:5px}
+  dialog.ys-dialog .yc-lesson:has([data-duet]) button{font-size:14px;letter-spacing:0;padding-inline:7px}
+}
+@media(max-width:379px){
+  .ys-dialog .yw-invite{padding:7px;font-size:13px}
+  dialog.ys-dialog .yc-lesson:has([data-duet]) button{font-size:13px;padding-inline:5px}
+}
+
+body:has(.yw-willow[open]) :is(.ys-hud,#ys-label-layer,.ys-touch-pad,.ys-joystick,.ys-toast-stack){visibility:hidden}
+dialog.yw-willow{
+  --yw-edge:clamp(14px,3.2vmin,38px);
+  --yw-left:max(var(--yw-edge),env(safe-area-inset-left));
+  --yw-right:max(var(--yw-edge),env(safe-area-inset-right));
+  --yw-top:max(var(--yw-edge),env(safe-area-inset-top));
+  --yw-bottom:max(var(--yw-edge),env(safe-area-inset-bottom));
+  --yw-teal:#0d292af5;--yw-brass:#e9c188a1;--yw-white:#fff5da;
+  --yw-shadow:0 6px 21px #190e0c3b,inset 0 0 0 2px #1a100c2b;
+  --yw-hit:47px;--yw-gap:12px;--yw-keys:clamp(378px,32vw,560px);
+  position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;
+  max-width:none;max-height:none;box-shadow:none;
+  background:linear-gradient(to bottom,#0b172747,transparent 23%,transparent 73%,#1d1104a1);
+  display:none;overflow:clip;touch-action:none;user-select:none;-webkit-touch-callout:none;
+  font:16px/1.4 var(--ys-font-serif),serif;color:var(--yw-white)
+}
+dialog.yw-willow[open]{display:block;outline:none}
+dialog.yw-willow::backdrop{background:transparent}
+.yw-willow [hidden]{display:none!important}
+.yw-willow button{
+  appearance:none;border:0;background:none;color:inherit;font:inherit;letter-spacing:.06em;
+  cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  min-height:var(--yw-hit);min-width:var(--yw-hit);touch-action:none;
+  -webkit-tap-highlight-color:transparent
+}
+.yw-willow svg{width:21px;height:21px;flex-shrink:0;display:block}
+.yw-willow button:hover{background:#eecc8426}
+.yw-willow button:focus-visible{outline:2px solid #ffdc80;outline-offset:-3px}
+.yw-willow button:active{color:#ffdc80}
+.yw-willow .yw-field{position:absolute;inset:0;touch-action:none}
+.yw-willow header{
+  position:absolute;top:var(--yw-top);left:var(--yw-left);right:var(--yw-right);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none
+}
+.yw-willow header section{filter:drop-shadow(0 1px 5px #140c08);text-shadow:0 2px 6px #100f0d,0 1px 3px #100d09}
+.yw-name{display:flex;align-items:center;gap:10px}
+.yw-name i{
+  box-sizing:border-box;width:36px;height:38px;display:grid;place-items:center;
+  border-radius:43% 43% 9px 9px;background:#a33724ed;border:1px solid #ffdfa8;
+  box-shadow:inset 0 0 0 2px #ae382b,inset 0 0 0 3px #ffd79a80
+}
+.yw-name i svg{width:24px;height:24px;color:#ffdea0}
+.yw-name strong{font:500 clamp(23px,2.1vw,35px)/1.14 var(--ys-font-serif),serif;letter-spacing:.169em}
+.yw-name small{font-size:15px;letter-spacing:.16em;color:#ffe1a3;border-left:1px solid #f5ce85b8;padding-left:13px}
+.yw-willow :is(p,.yw-tip){margin:10px 0 0 0;font-size:clamp(16px,1.31vw,21px);line-height:1.55;letter-spacing:.056em}
+.yw-willow .yw-cue{display:flex;align-items:center;gap:13px;margin:9px 0 0 1px;min-height:31px}
+.yw-cue i{
+  font:16px/1 var(--ys-font-serif),serif;text-shadow:none;
+  width:29px;height:29px;display:grid;place-content:center;
+  border-radius:50%;background:#10282abd;color:#ffda8b;border:1px solid #eed39d8c
+}
+.yw-cue i:not(.yw-lit)::before{content:"";width:6px;height:6px;border-radius:50%;background:#ebdbae9c}
+.yw-cue i.yw-lit{background:#fff0c8;color:#512214;border-color:#fff4d2}
+.yw-willow[data-phase=solo] .yw-cue{visibility:hidden}
+.yw-willow nav,.yw-willow .yw-tools,.yw-actions,.yw-strings{
+  overflow:hidden;display:flex;align-items:center;border:1px solid var(--yw-brass);
+  pointer-events:auto;background:var(--yw-teal);border-radius:29px;
+  box-shadow:var(--yw-shadow)
+}
+.yw-willow nav button+button,.yw-willow .yw-tools button+button,.yw-actions button+button{border-inline-start:1px solid #efcc911f}
+.yw-willow [data-qin=sky],.yw-willow [data-qin=mode],.yw-willow [data-qin=touch],.yw-willow [data-qin=play]{padding-inline:17px}
+.yw-willow [data-qin=leave]{padding-right:3px}
+.yw-willow [data-qin=play]{
+  background:linear-gradient(112deg,#f9e6ba,#efc782);font-weight:650;color:#402218;letter-spacing:.09em
+}
+.yw-willow [data-qin=play]:hover,.yw-willow [data-qin=play]:focus-visible{background:#ffefb9}
+.yw-willow [data-qin=save]{min-width:52px;color:#ffdc8e}
+.yw-willow [data-qin=touch][aria-pressed=true]{color:#483019;background:#e8c585}
+.yw-willow footer{
+  position:absolute;bottom:var(--yw-bottom);left:var(--yw-left);right:var(--yw-right);
+  display:grid;grid-template-columns:1fr minmax(0,min(var(--yw-keys),100% - 392px)) 1fr;
+  align-items:center;gap:var(--yw-gap);
+  pointer-events:none
+}
+.yw-willow .yw-tools{justify-self:end}
+.yw-willow .yw-actions{justify-self:start}
+.yw-willow .yw-actions:has([data-qin=play][hidden]){display:none}
+.yw-strings{
+  background:linear-gradient(176deg,#351918ef,#1e1010f7);color:#fff4d5;
+  border-radius:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  justify-items:stretch;width:100%;min-width:0;
+  touch-action:none
+}
+.yw-strings button{
+  position:relative;min-width:0;min-height:clamp(49px,7.27vh,69px);
+  gap:4px;text-align:center;letter-spacing:0;border-radius:0;
+  box-shadow:inset 0 1px 0 #f7d79433,inset 0 -3px 0 #e7bd742b
+}
+.yw-strings button+button::before{
+  content:"";position:absolute;left:0;top:11%;bottom:11%;width:1px;background:linear-gradient(#ddaf6b0f,#ddaf6bab,#ddaf6b0f)
+}
+.yw-strings b{font-size:clamp(18px,1.51vw,25px);font-weight:500;line-height:1.1}
+.yw-strings small{font:normal 13px/1.15 Georgia,serif;color:#f4cd8a}
+.yw-strings button.yw-rings{background:#ffe5a7;box-shadow:inset 0 0 8px #b3712494;color:#592817}
+.yw-strings button.yw-rings small{color:#6e2d17}
+.yw-willow section:has(.yw-tip:not([hidden])) p{display:none}
+.yw-willow .yw-tip{color:#ffdc91}
+@media(max-width:845px){
+  .yw-willow footer{grid-template-columns:1fr minmax(0,min(371px,100% - 320px)) 1fr}
+  dialog.yw-willow{--yw-hit:43px;--yw-edge:14px;--yw-gap:8px}
+  .yw-willow nav svg,.yw-willow footer svg{width:19px;height:19px}
+  .yw-willow [data-qin=sky],.yw-willow [data-qin=mode],.yw-willow [data-qin=touch],.yw-willow [data-qin=play]{padding-inline:12px}
+  .yw-willow [data-qin=save]{min-width:44px}
+  .yw-willow nav,.yw-willow footer{font-size:14px}
+}
+@media(max-width:704px) and (min-height:481px) and (max-aspect-ratio: 1.1),(max-width:548px){
+  .yw-willow footer{display:grid;grid-template-columns:auto auto;justify-content:space-between;row-gap:11px}
+  .yw-willow .yw-strings{grid-area:1/1/2/3;width:100%}
+  .yw-willow .yw-tools{justify-self:start}
+  .yw-willow .yw-actions{justify-self:end}
+  .yw-strings button{min-height:52px}
+}
+@media(max-width:630px) and (min-height:481px),(max-width:548px){
+  .yw-willow header{display:block}
+  .yw-willow nav{position:absolute;right:0;top:0}
+  .yw-willow nav span{display:none}
+  .yw-willow .yw-name{gap:7px;height:43px}
+  .yw-willow .yw-name i{width:31px;height:33px}
+  .yw-willow .yw-name strong{font-size:22px;letter-spacing:.063em}
+  .yw-willow .yw-name small{font-size:13px;padding-left:7px}
+  .yw-willow .yw-cue{gap:10px;margin-top:8px}
+  .yw-cue i{width:26px;height:26px;font-size:15px}
+  .yw-willow :is(p,.yw-tip){font-size:16px;margin-top:8px;letter-spacing:.036em}
+  .yw-willow [data-qin=sky]{padding-inline:0}
+}
+@media(max-width:462px){
+  dialog.yw-willow{--yw-hit:41px;--yw-edge:11px}
+  .yw-willow .yw-name{gap:4px}
+  .yw-willow .yw-name i{display:none}
+  .yw-willow .yw-name strong{font-size:20px;letter-spacing:.05em}
+  .yw-willow .yw-name small{padding-left:6px;letter-spacing:.057em}
+  .yw-strings button{flex-direction:column;gap:1px}
+  .yw-strings b{font-size:18px}
+  .yw-strings small{font-size:12px}
+}
+@media(max-width:371px){
+  dialog.yw-willow{--yw-hit:39px;--yw-edge:8px;--yw-gap:6px}
+  .yw-willow .yw-name small{display:none}
+  .yw-willow .yw-name strong{font-size:19px}
+  .yw-willow .yw-strings button{min-height:43px}
+  .yw-willow footer{row-gap:7px}
+  .yw-willow [data-qin=mode],.yw-willow [data-qin=touch],.yw-willow [data-qin=play]{padding-inline:10px}
+  .yw-willow :is(p,.yw-tip){font-size:14px}
+}
+@media(max-height:480px){
+  dialog.yw-willow{--yw-hit:39px;--yw-edge:8px;--yw-gap:7px}
+  .yw-willow .yw-name{gap:6px}
+  .yw-willow .yw-name i{width:27px;height:28px}
+  .yw-willow .yw-name i svg{width:19px;height:19px}
+  .yw-willow .yw-name strong{font-size:20px;letter-spacing:.089em}
+  .yw-willow .yw-name small{font-size:13px;padding-left:8px}
+  .yw-willow :is(p,.yw-tip){font-size:14px;margin-top:4px;line-height:1.4;letter-spacing:0}
+  .yw-willow .yw-cue{gap:7px;margin-top:4px;min-height:23px}
+  .yw-cue i{width:22px;height:22px;font-size:13px}
+  .yw-willow nav,.yw-willow footer{font-size:14px}
+  .yw-willow [data-qin=sky],.yw-willow [data-qin=mode],.yw-willow [data-qin=touch],.yw-willow [data-qin=play]{padding-inline:11px}
+  .yw-willow [data-qin=save]{min-width:41px}
+  .yw-strings button{min-height:40px}
+}
+@media(max-height:480px) and (max-width:750px) and (min-width:549px),(min-aspect-ratio:1.10001) and (max-width:704px) and (min-width:549px){
+  .yw-willow footer{grid-template-columns:1fr minmax(0,min(378px,100% - 252px)) 1fr}
+  .yw-willow nav span,.yw-willow footer button[data-qin=mode] span{display:none}
+  .yw-willow [data-qin=sky],.yw-willow [data-qin=mode]{padding-inline:0}
+  .yw-strings small{display:none}
+}

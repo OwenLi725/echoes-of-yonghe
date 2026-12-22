@@ -1,0 +1,239 @@
+/* Fold-out guide. The illustrated side is a fixed 4:3 at every size.
+   Pin and route share percentages with the world projection. */
+dialog.ys-dialog.ys-map-dialog {
+  inline-size:min(1090px, calc(100dvw - 30px), max(805px, 130dvh));
+  max-block-size:min(94dvh, 865px);
+  background: #f8edda;
+}
+.ys-map-dialog .ys-dialog-head {
+  background:linear-gradient(100deg,#143530,#215047);
+  border-bottom:3px double #cda864;
+  padding:10px 16px 10px 20px;
+}
+.ys-map-dialog .ys-dialog-title { font-size:20px; letter-spacing:.17em; }
+.ys-map-dialog .ys-dialog-body { padding:14px; gap:12px; background:linear-gradient(108deg,#fbf2df,#efe0bf); }
+.ya {
+  display:grid;
+  flex:none;
+  grid-template-columns:minmax(0,1fr) clamp(234px,26vw,302px);
+  background:#fffaed;
+  border:1px solid #b59962;
+  outline:1px solid #c2a87880;
+  outline-offset:3px;
+  border-radius:5px;
+  overflow:hidden;
+  align-items:center;
+  color:#432f1c;
+}
+.ya-chart {
+  position:relative;
+  inline-size:100%;
+  aspect-ratio:4 / 3;
+  container-type:inline-size;
+  background:#dbc19b;
+  touch-action:pan-y;
+}
+.ya-picture,.ya-route {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.ya-route path {
+  fill:none;
+  stroke-width:5;
+  stroke:#fff3b9;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.ya-route path+path { stroke-width:3;stroke:#982c1d;stroke-dasharray:5 6; }
+.ya-node,.ya-node:hover,.ya-node:active {
+  position:absolute;
+  translate:-50% -50%;
+  border:0;
+  padding:0;
+  background:none;
+  min-block-size:44px;
+  border-radius:4px;
+  color:#fff3d4;
+  white-space:nowrap;
+  font:700 clamp(11px,2.22cqw,16px)/1.25 var(--ys-font-serif);
+  letter-spacing:.095em;
+  touch-action:manipulation;
+  transition:scale .15s ease-out;
+}
+.ya-node span {
+  padding:.33em .64em .38em .72em;
+  background:linear-gradient(#214e42,#16312e);
+  border:1px solid #fae19f;
+  border-radius:4px;
+  box-shadow:0 0 0 1px #63370e,0 3px 8px #3114017a,inset 0 0 0 2px #f5da8624;
+}
+.ya-node[aria-pressed="true"] span { background:linear-gradient(#b13a24,#852717);color:white; }
+.ya-node:hover,.ya-node:focus-visible { scale:1.06; z-index:2; outline:none; box-shadow:none; }
+.ya-node:hover span,.ya-node:focus-visible span {
+  box-shadow:0 0 0 2px #ffefad,0 3px 9px #3114019c;
+}
+.ya-dot,.ya-pin {
+  position:absolute;
+  translate:-50% -50%;
+  pointer-events:none;
+  width:clamp(4px,.96cqw,7px);
+  aspect-ratio:1;
+  border-radius:50%;
+  box-shadow:0 0 0 1px #ffedc7;
+}
+.ya-dot.real { width:clamp(6px,1.7cqw,12px); box-shadow:0 0 0 1px #fff6dc,0 1px 4px #260e06; }
+.ya-pin {
+  width:clamp(9px,1.9cqw,15px);
+  background:#c22a17;
+  box-shadow:0 0 0 2px #fff7cd,0 0 0 4px #a0331be6,0 0 0 8px #e457213d;
+}
+.ya-leaf {
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
+  padding:clamp(13px,2.2vw,28px) clamp(13px,1.7vw,23px);
+  background:radial-gradient(ellipse at 50% 28%,#fffbf1 0%,#fcf0d8 87%);
+  border-inline-start:3px double #cda864;
+  gap:14px;
+}
+.ya-index {
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:6px; font-size:12px;
+  color:#674926; padding-bottom:14px; border-bottom:1px solid #c69a575e;
+}
+.ya-index span+span::before {
+  display:inline-block;content:"";width:7px;height:7px;border-radius:50%;
+  background:#b02f1b;margin-inline-end:7px;box-shadow:0 0 0 2px #fad398;
+}
+.ya-main {
+  display:flex;flex-direction:column;flex:1;
+  align-items:center;text-align:center;justify-content:center;
+  gap:15px;
+}
+.ya-main svg { color:#b98f47; }
+.ya-main h2 { color:#1f443a;font-size:clamp(23px,2.2vw,31px);letter-spacing:.09em; }
+.ya-main small { display:block;margin-top:7px;font:600 14px var(--ys-font-serif);letter-spacing:.06em;color:#99432e; }
+.ya-main p { font:400 15px/1.95 var(--ys-font-serif);text-align:justify;margin:0; }
+.ya-key { display:flex;justify-content:center;align-items:center;gap:8px;color:#794720;font-size:12px; }
+.ya-key i { width:24px;border-top:2px dashed #b13c26; }
+.ya-actions { display:grid;grid-template-columns:1fr .86fr;gap:8px; }
+.ya-actions button {
+  min-block-size:46px;padding:7px 4px;font-size:15px;
+  background:#9c3724;color:#fff8e8;border:1px solid #a14a2c;border-radius:6px;
+  box-shadow:inset 0 0 0 2px #f5ce8129;font-weight:600;
+}
+.ya-actions .ya-go { color:#245046;background:#fcf1d8;border-color:#ae8d53; }
+.ya-actions button:hover { filter:brightness(1.10); }
+.ya-actions button:disabled { opacity:.52;cursor:default; }
+.ys-map-dialog .ys-meet {color:#50361e;padding:4px 2px 0;--ys-text:#432f1c;--ys-text-muted:#6d5037;--ys-accent-cinnabar:#912819;--ys-glass-card:#fff9e8;--ys-btn-hover:#f6d996;}
+@media (max-width: 940px), (max-height: 675px) {
+  .ya-leaf { gap:10px; padding:14px; }
+  .ya-main { gap:10px; }
+  .ya-main p { font-size:14px;line-height:1.7; }
+  .ya-main svg { height:28px; }
+  .ya-index { padding-bottom:10px; }
+  .ya-actions button { font-size:14px; }
+}
+@media (max-width: 740px) {
+  dialog.ys-dialog.ys-map-dialog { inline-size:min(540px, calc(100dvw - 16px));max-block-size:96dvh; }
+  .ys-map-dialog .ys-dialog-head { padding:6px 10px 6px 14px; }
+  .ys-map-dialog .ys-dialog-title { font-size:17px; }
+  .ys-map-dialog .ys-dialog-body { padding:10px; }
+  .ya { display:block; }
+  .ya-leaf { padding:12px 14px;border-inline-start:0;border-top:3px double #cda864; }
+  .ya-main { align-items:stretch;text-align:start;gap:6px; }
+  .ya-main svg { display:none; }
+  .ya-main div { display:flex; align-items:center;gap:4px 8px; flex-wrap:wrap; }
+  .ya-main h2 { font-size:20px; }
+  .ya-main small { font-size:13px;margin:0; }
+  .ya-main p { font:400 14px/1.62 var(--ys-font-sans); }
+  .ya-index { font-size:12px;padding-bottom:7px; }
+  .ya-node span {padding:.3em .48em;}
+  .ya-actions button {font-size:15px;min-height:44px;}
+}
+@container (width < 390px) {
+  .ya-node,.ya-node:hover,.ya-node:active {
+    min-block-size:max(28px,10.2cqw);
+    font-size:clamp(11px,3.65cqw,13px);letter-spacing:.02em;
+  }
+  .ya-node span {padding:.25em .38em;}
+}
+@media (orientation:landscape) and (max-height:600px) {
+  dialog.ys-dialog.ys-map-dialog {inline-size:min(calc(100dvw - 16px), 890px, calc(129.3dvh - 80px + clamp(210px,34vw,296px)));max-block-size:97dvh;}
+  .ys-map-dialog .ys-dialog-body {padding:8px;}
+  .ys-map-dialog .ys-dialog-head {padding:3px 10px;}
+  .ya {display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,296px);}
+  .ya-index {font-size:11px;padding:0;border:0;}
+  .ya-main svg {display:none;}
+  .ya-leaf {gap:6px;padding:9px;}
+  .ya-main div {display:block;}
+  .ya-main h2 {font-size:20px;}
+  .ya-main small {margin-top:3px;}
+  .ya-main p {font-size:13px;line-height:1.52;}
+  .ya-node,.ya-node:hover,.ya-node:active {min-block-size:clamp(28px,9cqw,44px);}
+}
+
+.ya-chart [hidden]{display:none!important}
+/* Two sheets and four visits share one bar. Size it from the actual
+   book rather than the viewport. The book can be narrower in landscape. */
+.ys-map-dialog .ys-dialog-head{container:atlas / inline-size}
+.ys-map-dialog .ya-spread{
+  display:flex;flex:0 1 660px;min-width:0;
+  border:1px solid #d8b67c99;border-radius:6px;overflow:hidden
+}
+.ys-map-dialog .ya-spread button[data-testid]{
+  display:inline-flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;
+  flex:1 1 0;min-width:0;min-height:42px;padding:5px 2px;
+  color:#fff6df;background:transparent;box-shadow:none;border:0;border-radius:0;
+  font:500 15px/1.2 var(--ys-font-serif),serif;letter-spacing:.07em;cursor:pointer
+}
+.ys-map-dialog .ya-spread button[data-testid]+button{border-inline-start:1px solid #d5bd8775}
+.ys-map-dialog .ya-spread button[data-testid=map-day]::before{
+  content:"";display:inline-block;border-style:solid;border-width:5px 0 5px 8px;
+  border-color:transparent transparent transparent currentColor;margin-right:6px
+}
+.ys-map-dialog .ya-spread button[data-testid=map-day],
+.ys-map-dialog .ya-spread button[data-testid=map-roof]{color:#ffdda2}
+.ys-map-dialog .ya-spread button[data-testid=map-rain]{color:#e7e8bd}
+.ys-map-dialog .ya-spread button[data-testid=map-duet]{color:#cee7c5}
+.ys-map-dialog .ya-spread button[data-testid]:hover:not([aria-pressed=true]){background:#ededcc26}
+.ys-map-dialog .ya-spread button[aria-pressed=true]{background:#f2dea8;color:#253d32;font-weight:700}
+.ys-map-dialog .ya-spread button:focus-visible{outline:2px solid #e98a60;outline-offset:-3px}
+@media(max-width:900px),(max-height:600px){
+  dialog.ys-map-dialog .ys-dialog-head{gap:4px;padding-inline:5px}
+}
+@media(max-width:420px){
+  dialog.ys-dialog.ys-map-dialog{inline-size:calc(100dvw - 12px);max-inline-size:calc(100dvw - 12px)}
+}
+@container atlas (width < 810px){
+  .ys-map-dialog .ys-dialog-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ys-map-dialog .ya-spread{flex:1}
+}
+@container atlas (width < 620px){
+  .ys-map-dialog .ya-spread button[data-testid=map-day]::before{display:none}
+  .ys-map-dialog .ya-spread button[data-testid]{font-size:14px;letter-spacing:.035em}
+}
+@container atlas (width < 492px){
+  .ys-map-dialog .ya-spread button[data-testid] span{display:none}
+  .ys-map-dialog .ya-spread button[data-testid]{letter-spacing:0;font-size:clamp(13px,4.35cqw,15px)}
+}
+
+.ya-main [data-testid="map-aisle"]{
+  background:#fff3d9;color:#86371d;border:1px solid #b88246;border-radius:6px;
+  display:block;margin:9px auto 0;padding:7px 12px;cursor:pointer;
+  font:600 15px/1.4 var(--ys-font-serif);letter-spacing:.04em;
+}
+.ya-main [data-testid="map-aisle"][hidden]{display:none}
+.ya-main [data-testid="map-aisle"]:hover{background:#f2d397}
+@media (max-width:740px),(max-height:600px){
+  .ya-main [data-testid="map-aisle"]{display:inline-block;font-size:13px;margin:0;padding:6px 9px}
+  .ya-main:has([data-testid="map-aisle"]:not([hidden])) small{display:none}
+  .ya-main:has([data-testid="map-aisle"]:not([hidden])) div{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:space-between}
+}
+@media (orientation:landscape) and (max-height:600px){
+  .ya-main:has([data-testid="map-aisle"]:not([hidden])) h2{font-size:16px;letter-spacing:0}
+  .ya-main [data-testid="map-aisle"]{padding:6px 5px;font-size:12px}
+}

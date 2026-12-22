@@ -1,0 +1,83 @@
+body:has(.dy-lens[open]) :is(.ys-hud,#ys-label-layer,.ys-touch-pad,.ys-joystick){visibility:hidden}
+dialog.dy-lens{
+  display:none;
+  --dym:clamp(12px,2.3vmin,24px);
+  position:fixed;inset:0;margin:0;width:100%;height:100%;
+  max-width:none;max-height:none;border:0;padding:0;box-shadow:none;overflow:hidden;
+  color:#fff3d6;background:linear-gradient(#09171026,transparent 14%,transparent 71%,#0a120f78);
+  font-family:var(--ys-font-serif),serif;user-select:none;
+}
+dialog.dy-lens[open]{display:block}
+.dy-lens::backdrop{background:transparent}
+.dy-brow{
+  position:absolute;top:max(env(safe-area-inset-top),var(--dym));left:max(env(safe-area-inset-left),var(--dym));
+  right:max(env(safe-area-inset-right),var(--dym));
+  display:flex;align-items:flex-start;justify-content:space-between;gap:6px
+}
+.dy-lens :is(nav,.dy-index,.dy-bar){
+  display:flex;align-items:center;color:#ffedcb;background:#112c26ef;
+  border:1px solid #b38a54ad;border-radius:10px;
+  box-shadow:0 4px 20px #1f100c44,inset 0 0 0 3px #14261aa1;overflow:hidden
+}
+.dy-lens button{
+  flex:none;display:grid;place-content:center;border:0;box-shadow:none;color:inherit;min-width:48px;min-height:48px;
+  font:inherit;letter-spacing:.055em;background:transparent;padding:0;cursor:pointer
+}
+.dy-lens button[hidden]{display:none}
+.dy-lens button[data-sound]{color:#ffe4b1;background-color:#793529}
+.dy-lens button:hover{background-color:#ffe0a614}
+.dy-lens button:active{background-color:#ffe0a625;transform:none}
+.dy-lens button:disabled{opacity:.3;cursor:default}
+.dy-lens button:focus-visible,.dy-lens input:focus-visible{outline:2px solid #eeb970;outline-offset:-4px}
+.dy-index{padding:10px 19px 10px 13px;gap:12px}
+.dy-index b{
+  writing-mode:vertical-rl;font-size:14px;letter-spacing:.09em;
+  background:#a23624;border:1px solid #eec28eb5;border-radius:5px;padding:5px 4px 4px;font-weight:500
+}
+.dy-index :is(strong,small){display:block;font-weight:500;letter-spacing:.12em}
+.dy-index strong{font-size:21px;line-height:1.25}
+.dy-index small{color:#dfc99e;font-size:13px;margin-top:5px}
+.dy-lens nav button+button{border-left:1px solid #dbbd8733}
+.dy-dock{
+  position:absolute;bottom:max(env(safe-area-inset-bottom),var(--dym));left:50%;transform:translateX(-50%);
+  width:min(660px,100% - 2*var(--dym));text-align:center
+}
+.dy-dock p{margin:0 auto 18px;font-size:clamp(16px,2.3vmin,22px);letter-spacing:.091em;color:#fff5e2;
+  line-height:1.6;text-wrap:balance;text-shadow:0 1px 3px #161008,0 0 4px #161008,0 2px 12px #000}
+.dy-bar{padding:0 5px}
+.dy-lens .dy-bar [data-stay]{
+  font-size:16px;min-width:91px;padding-inline:14px;border-left:1px solid #dbbd874d;
+  margin-inline:14px -5px;color:#ffdfa1
+}
+.dy-lens.dy-end .dy-bar [data-stay]{color:#ffedcb;background:#8d3422}
+.dy-total,.dy-clock{font:14px Georgia,serif;letter-spacing:.015em;color:#f7deae;font-variant-numeric:tabular-nums}
+.dy-range{position:relative;flex:1;display:flex;align-items:center;min-width:40px;margin:0 11px}
+.dy-clock{margin-left:6px}
+.dy-range i{
+  position:absolute;top:50%;width:2px;background:#ffe0a69c;height:6px;transform:translate(-1px,-50%);pointer-events:none;
+}
+.dy-range input{
+  width:100%;height:44px;appearance:none;-webkit-appearance:none;border:0;margin:0;cursor:pointer;
+  background:linear-gradient(to right,#f2c784 var(--dy-at),#b2b7a66e var(--dy-at)) center / 100% 2px no-repeat;
+}
+.dy-range input::-webkit-slider-thumb{
+  appearance:none;background-color:#ffda8d;width:13px;height:13px;border-radius:50%;
+  box-shadow:0 0 0 3px #cc914437
+}
+@media(max-width:580px),(max-height:520px){
+  .dy-index{gap:8px;padding:7px 10px}
+  .dy-index b{font-size:12px}
+  .dy-index strong{font-size:16px;letter-spacing:.04em}
+  .dy-index small{font-size:12px;margin-top:3px;letter-spacing:.06em}
+  .dy-dock p{margin-bottom:9px;letter-spacing:.03em;font-size:15px}
+  .dy-lens button{min-width:44px;min-height:44px}
+  .dy-bar{padding-inline:0}
+  .dy-range{margin:0 8px}
+  .dy-range i{display:none}
+  .dy-lens .dy-bar [data-stay]{min-width:76px;padding-inline:8px;font-size:14px;margin-inline:1px 0}
+  .dy-clock,.dy-total{display:none}
+}
+@media(max-height:430px){
+  .dy-lens{--dym:8px}
+  .dy-dock p{font-size:14px;margin-bottom:5px;line-height:1.4}
+}

@@ -1,0 +1,209 @@
+/* The dressing screen is a hinged album. The model stays visible while
+   the fabric samples slide underneath the right hand page. */
+dialog.ys-dialog.handbook {
+  --paper:#faf2de;--umber:#62422b;--brass:#c5a568;--lake:#19473e;
+  --rule:#b494594f;--red:#933e2d;
+  max-block-size:min(94dvh,820px);max-inline-size:calc(100dvw - 12px);
+}
+dialog.handbook .ys-dialog-head{padding:8px 18px}
+dialog.handbook .ys-dialog-title{font:600 17px/1.2 var(--ys-font-serif)}
+dialog.handbook .ys-tabs {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;
+  gap:0;padding:0;background:#f1e4cb;border-bottom:1px solid #ccb077;
+}
+dialog.handbook .ys-tabs .ys-tab-btn {
+  color:#62472d;background:transparent;font:600 15px/1.2 var(--ys-font-serif);letter-spacing:.12em;
+  border:0;border-radius:0;min-height:46px;position:relative;
+}
+dialog.handbook .ys-tabs .ys-tab-btn:not(:last-child)::after {
+  content:"";position:absolute;right:0;width:1px;height:43%;background:#b58c5666;
+}
+dialog.handbook .ys-tabs .ys-tab-btn:hover{color:var(--lake);background:#ffffff4a}
+dialog.handbook .ys-tabs .ys-tab-btn.is-active{
+  color:var(--red);box-shadow:inset 0 -3px var(--red);background:linear-gradient(#fbf2df,#fff9eb)
+}
+dialog.handbook:has(.dressing){
+  inline-size:min(990px,calc(100dvw - 26px));block-size:min(92dvh,751px);
+  background:radial-gradient(ellipse at 63% 18%,#fffaf0,var(--paper) 76%);color:#3e332a;
+}
+dialog.handbook .ys-dialog-body:has(.dressing){padding:0;overflow:hidden;flex:1;min-height:0}
+.dressing {
+  height:100%;display:grid;grid-template-columns:43% minmax(0,1fr);grid-template-rows:100%;
+  min-height:0;line-height:1.45;
+}
+.dressing button:focus-visible,.dressing canvas:focus-visible,dialog.handbook .ys-tabs button:focus-visible{
+  outline:2px solid #cf652e;outline-offset:-3px;
+}
+.mirror{
+  container-type:size;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;overflow:hidden;
+  background:
+    linear-gradient(45deg,#bd9f5926 .7px,transparent .7px) 0 0/14px 14px,
+    linear-gradient(-45deg,#bd9f5926 .7px,transparent .7px) 0 0/14px 14px,
+    radial-gradient(ellipse at center,#355e50,#163a36 90%);
+  box-shadow:inset -6px 0 12px #082b2280;
+}
+.mirror-stage{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;
+}
+.mirror-paper{
+  position:relative;background:#edcc90;flex:none;
+  width:min(100cqw - 40px,(100cqh - 140px) * .8);
+  aspect-ratio:4/5;border-radius:5px;
+  box-shadow:0 0 0 1px #815832,0 0 0 2px #f3d392,0 0 0 5px #213e30,0 0 0 6px #b3995c,0 10px 18px #0418195c;
+}
+.mirror-paper canvas{
+  display:block;width:100%;height:100%;border-radius:inherit;cursor:grab;touch-action:none;
+}
+.mirror-paper canvas:active{cursor:grabbing}
+.mirror-tools{display:flex;gap:7px;align-items:center;justify-content:center}
+.mirror-tools button{
+  display:flex;justify-content:center;align-items:center;gap:5px;padding:0 10px;color:#fff0cc;
+  background:#0b2e2899;min-width:40px;min-height:40px;border-radius:22px;
+  border:1px solid #edd0916b;font:500 14px var(--ys-font-serif);
+}
+.mirror-tools button:disabled{opacity:.5;cursor:wait}
+.mirror-tools [data-save]{background:#893929;border-color:#e7c384ad}
+.mirror-tools button:hover,.mirror-tools [aria-pressed=true]{background:#f8e6be;color:#442c18}
+.mirror-tools [aria-pressed=true] .closer{display:none}
+.mirror-tools #ys-av-rot-l svg{transform:scaleX(-1)}
+@container (max-width:310px){
+  .mirror-tools button{padding:0;min-width:39px;min-height:39px}
+  .mirror-tools span{display:none}
+}
+@container (min-aspect-ratio:77/100) and (min-height:234px){
+  .mirror-stage{flex-direction:row-reverse;gap:15px}
+  .mirror-stage .mirror-paper{width:min(100cqw - 81px,(100cqh - 77px) * .8)}
+  .mirror-tools{flex-direction:column;gap:min(2cqh,10px)}
+  .mirror-tools button{padding:0;min-width:clamp(35px,14cqh,42px);min-height:clamp(35px,14cqh,42px)}
+  .mirror-tools span{display:none}
+}
+.fitting-poses{display:flex;gap:5px;justify-content:center;max-width:calc(100% - 16px)}
+.fitting-poses button{
+  color:#f7e9bf;background:transparent;border:1px solid #dabb7e57;border-radius:5px;
+  font:500 14px/1.3 var(--ys-font-serif);letter-spacing:.05em;min-width:0;min-height:40px;
+  width:clamp(48px,20cqw,82px);padding:5px 2px;
+}
+.fitting-poses button:hover{background:#245448}
+.fitting-poses button[aria-pressed=true]{background:#f3dbab;color:#41331c;border-color:#b29153;font-weight:700}
+.dresser{display:flex;flex-direction:column;min-height:0;--indent:clamp(14px,2vw,24px)}
+.dresser>header{
+  display:flex;align-items:center;justify-content:space-between;padding:12px var(--indent);gap:9px;
+  flex:0 0 auto;border-bottom:1px solid var(--rule);background:#e9cc8730;
+}
+.fitting-label{display:flex;gap:9px;align-items:center;font:600 15px/1.3 var(--ys-font-serif);color:var(--umber)}
+.fitting-label b{color:#244b40;font-size:18px}
+.fitting-label b::before{
+  content:"";width:.52em;height:.52em;background:var(--fabric);border:1px solid #b79b6b;display:inline-block;
+  margin-right:.6em;transform:rotate(45deg);vertical-align:.08em;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #c19e57;
+}
+.dress-buttons{display:flex;gap:7px;align-items:center}
+.dress-buttons button{
+  border:1px solid #ac72395c;background:#fffaebb5;min-block-size:38px;min-inline-size:38px;
+  color:#61432b;padding:6px 10px;border-radius:7px;white-space:nowrap;
+}
+.dress-buttons button:hover{background:#fffcf0}
+.dress-buttons button:disabled{opacity:.46;cursor:default}
+.dress-buttons #ys-av-rand{background:#973e2d;color:#fff3d5;border-color:#873b2d}
+.dress-buttons #ys-av-rand:hover{background:#b2442b}
+.dress-buttons svg{width:17px;height:17px}
+.fitting-fabrics{
+  flex:1;padding:5px var(--indent) 22px;overflow:auto;overscroll-behavior:contain;min-height:0;
+  scrollbar-width:thin;scrollbar-color:#ba905982 transparent;
+}
+.fitting-fabrics fieldset{border:0;margin:15px 0 0;padding:0;min-width:0}
+.fitting-fabrics legend{
+  display:flex;align-items:center;gap:10px;letter-spacing:.22em;
+  color:var(--red);font:600 15px/1.3 var(--ys-font-serif);padding:0 0 9px;width:100%;
+}
+.fitting-fabrics legend::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--rule),#e6d1a84d)}
+.fitting-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+:is([data-style=body],[data-style=skinTone]) .fitting-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dressing .ys-swatch-btn{
+  min-height:41px;padding:5px 3px;gap:8px;border-radius:6px;
+  background:linear-gradient(#fffdf4,#fbf1db);color:#483920;box-shadow:0 2px 4px #5c3a0b09;
+  border:1px solid #c5ab754f;font:500 14px/1.35 var(--ys-font-serif);letter-spacing:.05em;
+}
+.dressing .ys-swatch-btn:hover{border-color:#947030a6;background:#fffcf2}
+.dressing .ys-swatch-btn[aria-pressed=true]{
+  background:linear-gradient(113deg,#1d5245,#163c36);color:#fff4d3;border-color:#244b39;
+  box-shadow:inset 0 0 0 2px #1c4b3e,inset 0 0 0 3px #d0ae788f;font-weight:600;
+}
+.dressing .ys-swatch-btn i{
+  display:block;flex:none;width:19px;height:19px;border-radius:50%;
+  border:1px solid #5434123a;box-shadow:0 0 0 1px #dfc79d;
+  background-image:linear-gradient(115deg,#f5e9bb30,#fff0 43%,#45141121);
+}
+.dressing [data-style=outfitColor] i{
+  width:24px;height:22px;border-radius:11px 3px 10px 3px;
+  background-image:linear-gradient(55deg,#fffbcc33,#ffedaa00 42%,#36160026 65%),
+    linear-gradient(-48deg,transparent 39%,var(--stitch) 40% 49%,transparent 50% 55%,var(--stitch) 55% 60%,transparent 61%);
+}
+@media(max-width:900px),(max-height:600px){
+  .dresser{--indent:14px}
+  dialog.handbook .ys-dialog-head{padding:4px 12px}
+  dialog.handbook .ys-tabs .ys-tab-btn{min-height:38px}
+  .dresser>header{padding-block:7px}
+  .dress-buttons [data-undo] span{display:none}
+  .dress-buttons button{padding:5px 7px}
+  .dressing .ys-swatch-btn{font-size:13px;gap:5px;letter-spacing:0}
+  .fitting-label{font-size:13px}
+  .fitting-label b{font-size:15px}
+  .mirror-paper{width:min(100cqw - 28px,(100cqh - 127px) * .8)}
+}
+@media(max-width:760px){
+  .fitting-label{display:grid;gap:0}
+  .fitting-label b:before{display:none}
+  .fitting-label span{font-size:12px}
+  .dress-buttons #ys-av-rand{font-size:12px}
+  .fitting-fabrics fieldset{margin-top:10px}
+  .fitting-fabrics legend{font-size:14px;padding-bottom:6px}
+  .fitting-options,:is([data-style=body],[data-style=skinTone]) .fitting-options{grid-template-columns:repeat(auto-fit,minmax(93px,1fr));gap:5px}
+  .dresser{--indent:10px}
+  .dressing .ys-swatch-btn{min-height:40px}
+}
+@media(max-width:660px) and (min-height:541px),(max-width:525px) and (orientation:portrait){
+  dialog.ys-dialog.handbook:has(.dressing){
+    block-size:calc(100dvh - 14px);inline-size:min(546px,100dvw - 12px);max-height:min(888px,100dvh - 14px);
+  }
+  .dressing{grid-template-columns:100%;grid-template-rows:clamp(165px,39dvh,410px) minmax(0,1fr)}
+  .mirror{flex-direction:row;gap:15px;box-shadow:inset 0 -5px 12px #082b2280}
+  .mirror-stage{flex-direction:row-reverse;gap:15px}
+  .mirror-stage .mirror-paper{width:min(100cqw - 147px,(100cqh - 30px) * .8)}
+  .mirror-tools{flex-direction:column;gap:min(2cqh,10px)}
+  .mirror-tools button{padding:0;min-width:clamp(34px,16cqh,42px);min-height:clamp(34px,16cqh,42px)}
+  .mirror-tools span{display:none}
+  .fitting-poses{flex-direction:column;gap:8px}
+  .fitting-poses button{min-height:min(11cqw,21cqh);width:clamp(54px,15cqw,66px);font-size:14px}
+  .fitting-label{display:flex;gap:6px}
+  .fitting-label b{font-size:14px}
+  .fitting-fabrics{padding-block-start:2px}
+}
+@media(max-width:465px){
+  dialog.handbook .ys-dialog-title{font-size:15px}
+  dialog.handbook .ys-tabs .ys-tab-btn{font-size:0;padding-inline:3px;gap:0}
+  dialog.handbook .ys-tabs .ys-tab-btn::before{content:attr(data-short);font-size:14px}
+}
+@media(max-width:354px){
+  .fitting-label{display:grid;gap:0}
+  .fitting-options{grid-template-columns:repeat(auto-fit,minmax(91px,1fr))}
+}
+@media(max-height:540px) and (orientation:landscape){
+  dialog.ys-dialog.handbook:has(.dressing){
+    block-size:min(506px,100dvh - 8px);max-block-size:calc(100dvh - 8px);inline-size:calc(100dvw - 12px);max-width:1030px;
+  }
+  dialog.handbook:has(.dressing) .ys-dialog-head{position:absolute;right:0;top:0;padding:0 3px;background:none;border:0}
+  dialog.handbook:has(.dressing) .ys-dialog-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:12px}
+  dialog.handbook:has(.dressing) .ys-dialog-close{min-width:38px;min-height:38px;color:#653a1c}
+  dialog.handbook:has(.dressing) .ys-tabs{padding-right:48px}
+  dialog.handbook .ys-tabs .ys-tab-btn{min-height:38px;padding:3px}
+  .mirror-stage .mirror-paper{width:min(100cqw - 78px,(100cqh - 69px) * .8)}
+  .mirror-stage{flex-direction:row-reverse;gap:14px}
+  .mirror-tools{flex-direction:column;gap:5px}
+  .mirror-tools button{padding:0;min-width:36px;min-height:36px}
+  .mirror-tools span{display:none}
+  .fitting-poses button{min-height:35px}
+  .fitting-fabrics{padding-top:1px}
+  .fitting-fabrics fieldset{margin-top:9px}
+  .dressing .ys-swatch-btn{min-height:37px}
+}

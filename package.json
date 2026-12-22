@@ -1,0 +1,58 @@
+{
+  "name": "echoes-of-yonghe",
+  "version": "3.25.1",
+  "description": "Echoes of Yonghe (雍和拾音) — an offline-first 3D interactive Beijing temple sanctuary, procedural Web Audio musical garden, and four-season walk built with Three.js and TypeScript.",
+  "author": "OIK",
+  "license": "MIT",
+  "homepage": "https://owenli725.github.io/echoes-of-yonghe/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OwenLi725/echoes-of-yonghe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OwenLi725/echoes-of-yonghe/issues"
+  },
+  "keywords": [
+    "threejs",
+    "webgl2",
+    "web-audio",
+    "interactive-3d",
+    "chinese-architecture",
+    "procedural-audio",
+    "offline-first",
+    "typescript",
+    "vite",
+    "game"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "standalone": "node scripts/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:bronzes": "node tests/bronzes.mjs",
+    "bake:blocks": "node scripts/block-coverage.mjs",
+    "bake:portraits": "node scripts/portrait-lens.mjs",
+    "bake:bronzes": "node --experimental-strip-types scripts/bronze-occlusion.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "@types/three": "^0.187.0",
+    "fake-indexeddb": "^6.2.8",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,276 @@
+/* The moving view has four corners for tools and one quiet strip for
+   prompts. Messages take measured space, even if a timer and the hall
+   verse are already there. Keep the lower left free for the thumb. */
+.ys-hud {
+  --edge-x:max(24px,env(safe-area-inset-left));
+  --edge-end:max(24px,env(safe-area-inset-right));
+  --notice-y:calc(max(20px,env(safe-area-inset-top)) + 64px);
+}
+.ys-hud #inspect-bronzes {
+  position:absolute;bottom:calc(23px + env(safe-area-inset-bottom));right:calc(var(--edge-end) + 62px);
+  font:600 15px var(--ys-font-serif);letter-spacing:.10em;display:flex;align-items:center;justify-content:center;
+  border:1px solid #f7cf8e;border-radius:9px;box-shadow:var(--shade);
+  height:48px;min-width:102px;padding:0 15px;gap:9px;background:linear-gradient(140deg,#a73b24,#721d18);color:#ffe7b8;
+}
+.ys-hud #inspect-bronzes i {font-style:normal}
+.ys-hud #inspect-bronzes:hover {background:#a94a26;color:white}
+.ys-hud #inspect-bronzes svg {width:24px;height:24px}
+.ys-hud .ys-signals {
+  position:absolute;top:var(--notice-y);
+  left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  width:min(440px,calc(100vw - 258px));z-index:15;
+}
+.ys-hud .ys-timers {display:flex;align-items:center;justify-content:center;gap:6px}
+.ys-timers:not(:has(> :not([hidden]))){display:none}
+.ys-hud .ys-signals :is(.ys-focus-pill,.ys-recenter-btn,.ys-chant-banner,.ys-toast){
+  position:static;transform:none;max-width:100%;
+}
+.ys-hud .ys-signals .ys-toast {
+  font-size:14px;line-height:1.5;letter-spacing:.02em;
+  max-inline-size:100%;min-width:0;padding:8px 14px;
+  overflow-wrap:anywhere;text-wrap:balance;
+  box-shadow:0 3px 11px #28190540,inset 0 0 0 2px #fff9ec,inset 0 0 0 3px #9f702c54;
+}
+.ys-hud .ys-signals .ys-toast:not(.is-visible){display:none}
+.ys-hud .ys-signals .ys-toast.is-discovery {border-color:#c5a06f}
+.ys-hud .ys-toast.is-discovery:before {
+  display:inline-block;content:"";width:7px;height:7px;transform:rotate(45deg);
+  background:#a83825;border:1px solid #f0d297;box-shadow:0 0 0 1px #963825;
+  margin-right:10px;vertical-align:.092em;
+}
+.ys-hud :is(.ys-recenter-btn,.ys-focus-pill){
+  font:600 14px/1.4 var(--ys-font-serif);letter-spacing:.04em;color:var(--ivory);
+  border-radius:8px;box-shadow:var(--shade);background:var(--ink);border:1px solid var(--rule);
+  padding:0 8px;min-height:44px;
+}
+.ys-hud .ys-recenter-btn:not([hidden]){display:inline-flex;gap:5px;align-items:center;justify-content:center;min-width:44px}
+.ys-recenter-btn svg{color:var(--leaf)}
+.ys-hud .ys-focus-cancel {color:#ffe2ac;background:transparent;border:none;min-width:44px;min-height:42px}
+.ys-hud .ys-focus-cancel:hover{color:#fff2d1}
+.ys-hud .ys-signals .ys-chant-banner {
+  text-align:center;font-size:13px;min-width:166px;
+  padding:8px 14px;gap:5px;max-inline-size:100%;
+}
+.ys-hud .ys-chant-verse{line-height:1.5;text-wrap:balance}
+.ys-hud .ys-chant-meta{justify-content:center}
+.ys-hud .ys-pond-back{top:var(--notice-y);left:var(--edge-x);min-height:44px}
+.ys-hud .ys-pond-btn{color:#ffe7bb;border-color:var(--rule);background:#294844;min-height:44px}
+.ys-hud .ys-pond-btn.ys-btn-gold{background:linear-gradient(170deg,#ffefc4,#e9bd81);color:#462414}
+.ys-hud .ys-pond-btn.ys-btn-primary{background:#99392a;color:#fff5cf}
+.ys-hud .ys-pond-btn:hover{filter:brightness(1.12)}
+.ys-hud .ys-station-cta{
+  min-height:44px;background:linear-gradient(160deg,#fff2cc,#f3d392);color:#462713;
+  border-color:#ffeec0;box-shadow:inset 0 0 0 2px #ffe8b68c,inset 0 0 0 3px #9f753261,0 5px 16px #351b0c51;
+}
+.ys-hud .ys-station-cta:hover{background:#fff3d5;color:#70220d}
+.ys-hud .ys-joystick{
+  overflow:hidden;color:#f8dfab;
+  border:1px solid #f7d399b8;
+  bottom:calc(101px + env(safe-area-inset-bottom));left:var(--edge-x);
+  background:radial-gradient(circle,#0b2a2e82 36%,#112f2bd1 95%);
+  box-shadow:0 2px 14px #0a242745,inset 0 0 0 2px #1531309f,inset 0 0 0 3px #ffdb8640;
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.ys-delimiters{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.ys-hud .ys-joystick-knob{
+  width:36%;height:36%;background:radial-gradient(circle at 35% 35%,#fff5cb,#f9d28b 53%,#cc975a);
+  border:1px solid #fff0bd;
+  box-shadow:0 0 0 2px #5832176e,inset 0 0 0 2px #ffe7ac,inset 0 0 0 3px #ad642b74,0 2px 12px #0f201e73;
+}
+.ys-hud .ys-joystick[data-held]{background:#143934e6}
+.ys-hud .ys-joystick[data-held] .ys-joystick-knob{transition:none}
+.ys-hud .ys-joystick:not([data-held]) .ys-joystick-knob{transition:transform .119s ease-out}
+
+@media(min-width:1050px){
+ .ys-shell[data-hall=true] .ys-hud .ys-signals{left:auto;right:var(--edge-end);transform:none;width:322px;align-items:flex-end}
+ .ys-hud .ys-joystick{bottom:calc(111px + env(safe-area-inset-bottom))}
+}
+@media(max-width:1049px),(max-height:510px){
+ .ys-hud #inspect-bronzes i {display:none}
+ .ys-hud #inspect-bronzes{min-width:0;padding:0 10px}
+}
+@media(max-width:890px),(max-height:510px){
+ .ys-hud{
+   --edge-x:max(12px,env(safe-area-inset-left));--edge-end:max(12px,env(safe-area-inset-right));
+   --notice-y:calc(max(8px,env(safe-area-inset-top)) + 56px);
+ }
+ .ys-hud .ys-top-bar{top:max(8px,env(safe-area-inset-top));left:var(--edge-x);right:var(--edge-end)}
+ .ys-hud .ys-top-right{padding:1px}
+ .ys-hud .ys-joystick{bottom:calc(90px + env(safe-area-inset-bottom))}
+ .ys-hud .ys-station-cta{left:50%;right:auto;transform:translateX(-50%)}
+ .ys-hud #inspect-bronzes{right:calc(var(--edge-end) + 59px);bottom:calc(12px + env(safe-area-inset-bottom));padding:0 9px}
+ .ys-hud .ys-signals .ys-toast{font-size:13px}
+ .ys-hud .ys-signals .ys-chant-banner{font-size:12px;padding:6px 11px;gap:2px}
+ .ys-hud .ys-chant-verse{font-size:13px;line-height:1.4}
+}
+@media(max-width:660px) and (min-height:511px){
+ .ys-hud .ys-signals {left:calc(101px + env(safe-area-inset-left));right:calc(67px + env(safe-area-inset-right));width:auto;transform:none}
+ .ys-hud #inspect-bronzes{left:var(--edge-x);top:var(--notice-y);right:auto;bottom:auto;height:44px;width:79px;padding:0 5px;gap:5px;font-size:13px}
+ .ys-hud .ys-photo{right:var(--edge-end);top:var(--notice-y)}
+ .ys-hud .ys-station-cta{left:calc(var(--edge-x) + 103px);right:var(--edge-end);transform:none;max-width:380px;bottom:calc(83px + env(safe-area-inset-bottom))}
+ .ys-hud .ys-focus-pill{padding:0 6px;gap:3px;font-size:13px}
+ .ys-hud .ys-focus-cancel{padding:3px}
+ .ys-hud .ys-recenter-btn span{display:none}
+ .ys-hud .ys-pond-back{width:79px;padding:2px 5px;font-size:12px}
+ body:has(.ys-shell) .ej-track{left:max(14px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 118px)}
+ body:has(.ys-toast.is-visible) .ej-track:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + 149px)}
+ .ys-hud .ys-signals .ys-toast{font-size:12px;padding:8px 9px}
+}
+@media(max-width:380px){
+ .ys-hud{--edge-x:max(8px,env(safe-area-inset-left));--edge-end:max(8px,env(safe-area-inset-right))}
+ .ys-hud .ys-top-left{gap:5px;padding:3px 4px}
+ .ys-hud .ys-copresence-btn{padding:0 4px 0 5px;font-size:12px}
+ .ys-hud .ys-signals {left:calc(var(--edge-x) + 51px);right:calc(var(--edge-end) + 51px)}
+ .ys-hud #inspect-bronzes{width:44px}
+ .ys-hud #inspect-bronzes span{display:none}
+ .ys-hud .ys-station-cta{padding:7px 8px;font-size:12px}
+ .ys-hud .ys-pond-back {font-size:0;width:44px}
+ .ys-hud .ys-pond-back:before{content:"←";font-size:24px}
+ .ys-hud .ys-pond-bar{gap:6px;padding:5px 8px}
+ .ys-hud .ys-pond-btn{padding:6px 10px}
+}
+@media(max-height:510px){
+ .ys-hud .ys-dock {bottom:max(6px,env(safe-area-inset-bottom));gap:1px;padding:4px 5px}
+ .ys-hud .ys-dock-btn{min-width:47px;width:47px;min-height:49px;gap:2px;letter-spacing:0}
+ .ys-hud .ys-dock:before,.ys-hud .ys-dock:after,.ys-hud .ys-control-hint{display:none}
+ .ys-hud .ys-dock .ys-btn-label{font-size:11px}
+ .ys-hud .ys-route {bottom:max(6px,env(safe-area-inset-bottom));left:var(--edge-x);right:auto;gap:5px;flex-direction:row}
+ .ys-hud .ys-route button,.ys-hud .ys-route #echo-open {min-width:51px;height:55px;font-size:12px;padding:2px 6px;gap:2px}
+ .ys-route .ys-hud-svg{width:21px;height:21px}
+ .ys-hud .ys-photo{bottom:max(8px,env(safe-area-inset-bottom));right:var(--edge-end);top:auto;width:44px;height:44px}
+ .ys-hud #inspect-bronzes{height:44px;bottom:max(8px,env(safe-area-inset-bottom));right:calc(var(--edge-end) + 51px);top:auto;left:auto;font-size:13px;gap:5px;padding-inline:6px}
+ .ys-hud .ys-station-cta {bottom:calc(max(6px,env(safe-area-inset-bottom)) + 67px);min-height:42px;font-size:13px}
+ .ys-hud .ys-joystick{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 69px);width:78px;height:78px}
+ .ys-hud .ys-signals{gap:4px}
+ .ys-hud .ys-chant-verse{font-size:12px}
+ .ys-hud .ys-top-left{max-height:46px}
+ body:has(.ys-shell) .ej-track {left:max(11px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 56px)}
+}
+@media(max-width:890px) and (min-width:511px){
+ body:has(.ys-toast.is-visible) .ej-track:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + 117px)}
+}
+@media(max-width:615px) and (max-height:510px){
+ .ys-hud .ys-dock-btn{min-width:44px;width:44px}
+ .ys-hud #inspect-bronzes span{display:none}
+ .ys-hud #inspect-bronzes{width:44px}
+ .ys-hud .ys-route button,.ys-hud .ys-route #echo-open{min-width:46px;padding-inline:3px}
+ .ys-hud .ys-route #echo-open{height:57px}
+}
+
+@media(max-height:510px) and (min-width:511px){
+ .ys-hud .ys-station-cta{
+   right:var(--edge-end);left:auto;transform:none;
+   padding-inline:12px;max-inline-size:calc(50vw - 78px);
+ }
+ .ys-shell[data-hall=true] .ys-signals{
+   right:var(--edge-end);left:auto;transform:none;align-items:flex-end;width:min(365px,45vw);
+ }
+ .ys-shell[data-hall=true] .ys-signals .ys-chant-banner{max-inline-size:min(230px,39vw)}
+ .ys-hud .ys-signals:has(.ys-toast.is-visible) .ys-chant-banner{display:none}
+ body:has(.ys-toast.is-visible) .ej-track:not([hidden]){
+   top:calc(max(8px,env(safe-area-inset-top)) + 56px);
+ }
+ body:has(.ej-track:not([hidden])) .ys-hud .ys-signals{
+   width:calc(100vw - 259px);left:auto;right:var(--edge-end);
+   transform:none;align-items:flex-end;
+ }
+}
+@media(max-width:340px) and (min-height:511px){
+ .ys-hud .ys-zone-name{font-size:12px}
+}
+@media(max-width:540px) and (max-height:510px){
+ .ys-hud .ys-dock{gap:0}
+ .ys-hud{--edge-x:max(6px,env(safe-area-inset-left));--edge-end:max(6px,env(safe-area-inset-right))}
+}
+
+/* Leave the axis clear when a discovery arrives just in front of an
+   image or at the foot of the steps. The route stays on the left. */
+@media(min-width:661px),(min-width:511px) and (max-height:510px){
+ .ys-shell .ys-hud .ys-signals{
+   left:auto;right:var(--edge-end);transform:none;align-items:flex-end;
+   width:min(328px,calc(50vw - var(--edge-end) - 32px))
+ }
+ .ys-hud .ys-signals .ys-chant-banner{max-width:100%}
+}
+@media(min-width:661px) and (min-height:511px){
+ .ys-hud .ys-station-cta{
+   left:auto;right:var(--edge-end);transform:none;max-inline-size:min(335px,calc(50vw - 83px))
+ }
+}
+
+/* Slip a seal under the side tool on upright phones. The tall figure
+   can fill the entire centre of the screen when the visitor enters. */
+.ys-bookmark{display:none}
+@media(max-width:660px) and (min-height:511px){
+  .ys-hud .ys-signals .ys-toast.is-visible:has(.ys-bookmark){
+    position:fixed;left:var(--edge-x);top:calc(var(--notice-y) + 54px);transform:none;
+    padding:4px;width:42px;max-inline-size:none;line-height:1.1;
+    pointer-events:none;border-radius:6px;
+  }
+  .ys-hud .ys-toast:has(.ys-bookmark)::before{display:none}
+  .ys-toast:has(.ys-bookmark)>span:first-child{
+    position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden
+  }
+  .ys-bookmark{display:flex;flex-direction:column;gap:4px;align-items:center;padding:2px 0}
+  .ys-bookmark b:first-child{
+    background:#a03524;color:#fff1cd;font:600 11px/1.75 var(--ys-font-serif);
+    box-shadow:inset 0 0 0 1px #aa3f26,inset 0 0 0 2px #f4d4a680;
+    border-radius:2px;padding:1px 4px
+  }
+  .ys-bookmark b:nth-child(2){writing-mode:vertical-rl;letter-spacing:.12em;font:700 15px/1.35 var(--ys-font-serif);margin-block:3px}
+  .ys-bookmark b:nth-child(3){font-size:12px;color:#705027}
+  .ys-bookmark b:last-child{font:700 16px/1 Georgia,serif;color:#9c3720}
+  body:has(.ej-track:not([hidden])) .ys-signals .ys-toast.is-visible:has(.ys-bookmark){
+    right:var(--edge-end);left:auto
+  }
+}
+
+.ys-hud #ys-view{border-radius:8px}
+.ys-hud #ys-view[aria-pressed=true]{
+  background:linear-gradient(164deg,#31594e,#1f433e);box-shadow:inset 0 0 0 1px #eacd89b5;
+  color:#ffe7af
+}
+.ys-hud #ys-view[aria-pressed=true] svg{color:#ffdc90}
+@media(min-width:891px) and (max-width:1030px){
+ .ys-hud .ys-dock-btn{min-width:66px}
+}
+@media(max-width:348px) and (min-height:511px){
+ .ys-hud .ys-dock-btn{min-width:44px}
+ .ys-hud .ys-dock{gap:2px}
+}
+
+/* Keep the path beside the walker open for a cat from the first
+   moment in the gate. The tools stay in place when a walk starts. */
+@media(max-width:660px) and (min-height:511px){
+  /* Reclaim the border around the dock on narrow screens. The six
+     action buttons and the walking stick retain their full hit areas. */
+  .ys-shell .ys-hud .ys-dock{padding:1px 2px;gap:1px}
+  .ys-shell .ys-hud .ys-route{
+    top:calc(var(--notice-y) + 52px);right:var(--edge-end);bottom:auto;
+  }
+  .ys-shell .ys-hud .ys-route :is(#echo-open,#echo-pond){
+    min-width:44px;width:44px;height:48px;font-size:11px;padding:2px;gap:0
+  }
+  .ys-shell .ys-hud .ys-route .ys-hud-svg{width:20px;height:20px}
+  .ys-shell .ys-hud .ys-route .ys-notes{margin-top:3px}
+}
+
+/* On a low screen the long announcement can cover the visitor's
+   forehead. Keep the seal and the full title on the outer edge. */
+@media(max-height:510px) and (max-width:928px){
+  .ys-hud .ys-signals .ys-toast.is-visible:has(.ys-bookmark){
+    padding:4px 7px 4px 4px;line-height:1;border-radius:6px;max-inline-size:min(187px,36vw);
+  }
+  .ys-hud .ys-toast:has(.ys-bookmark)::before{display:none}
+  .ys-toast:has(.ys-bookmark)>span:first-child{
+    position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden
+  }
+  .ys-bookmark{display:flex;align-items:center;gap:4px;letter-spacing:0;font:600 12px/1.26 var(--ys-font-serif)}
+  .ys-bookmark b:first-child{
+    color:#fff1cd;background:#a03524;padding:4px 3px;border-radius:2px;white-space:nowrap;
+    box-shadow:inset 0 0 0 1px #aa3f26,inset 0 0 0 2px #f4d4a680;font-size:11px
+  }
+  .ys-bookmark b:nth-child(3){font-size:10px;color:#705027;white-space:nowrap}
+  .ys-bookmark b:last-child{font:700 14px/1 Georgia,serif;color:#9c3720}
+}

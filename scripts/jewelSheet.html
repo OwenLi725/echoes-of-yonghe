@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Jewel study</title>
+<body>
+<script type="module">
+import * as T from "three";
+import {Cabinet} from "../src/scene/atelier/cabinet";
+import {KEEPSAKE_ITEMS,BESPOKE_MATERIALS,BESPOKE_SPACERS} from "../src/rituals/keepsakeCatalog";
+
+window.sheet=(async()=>{
+  const book=document.createElement("canvas"),d=176,w=528;
+  book.width=5*d;book.height=6*d;document.body.append(book);
+  const paper=book.getContext("2d");paper.imageSmoothingQuality="high";
+  const room=new Cabinet(),renderer=new T.WebGLRenderer({antialias:true});
+  renderer.setSize(w,w);
+  const entries=[
+    ...KEEPSAKE_ITEMS.map(x=>({color:x.primaryHex,slot:x.slot,legend:x.blessingSeal})),
+    ...BESPOKE_MATERIALS.map(x=>({slot:"bracelet",color:x.hex,legend:""})),
+    ...BESPOKE_SPACERS.map(x=>({slot:"bracelet",color:BESPOKE_MATERIALS[0].hex,accent:x.hex,legend:""})),
+  ];
+  if(entries.length!==30)throw Error("Unexpected cabinet size");
+  for(const [i,piece] of entries.entries()){
+    const cfg=[piece,.098,piece.slot==="bracelet"?.133:0,false,0,true,1];
+    while(!room.arrange(...cfg))await new Promise(requestAnimationFrame);
+    room.camera.zoom=i>=26?4.16:piece.slot==="bracelet"?1.14:1.117;
+    if(i>=26){
+      room.camera.position.set(0,.117,7.27);
+      room.camera.lookAt(.08,-.668,.8);
+    }
+    room.camera.updateProjectionMatrix();
+    renderer.render(room.scene,room.camera);
+    paper.drawImage(renderer.domElement,(i%5)*d,Math.floor(i/5)*d,d,d);
+  }
+  room.dispose();renderer.dispose();
+  return book.toDataURL("image/webp",.936);
+})();
+</script>

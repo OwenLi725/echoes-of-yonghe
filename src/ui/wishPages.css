@@ -1,0 +1,290 @@
+.wl{
+  --dep:#18473f;--henna:#873928;--goose:#d9bb82;
+  --line:#ba955d87;--sep:#ad844a56;--brown:#614022;
+  font:500 16px/1.5 var(--ys-font-serif);color:#41291c;height:100%;min-height:0;
+  display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:100%;
+  background:linear-gradient(90deg,#f1dfbd,#fff8e8 3%,#fdf3dc 49%,#eddabb 53.43%,#ceae82 53.95%,#b99569 54.01%,#e9d5b3 54.57%,#fff3dc 58%,#fff8ea 95%,#efddb9);
+}
+.wl [hidden]{display:none!important}
+.wl p,.wl h3,.wl h2,.wl blockquote{margin:0;line-height:inherit}
+.wl button{
+  min-width:0;min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  appearance:none;background:transparent;box-shadow:none;color:var(--brown);letter-spacing:.04em;
+  font:600 15px/1.27 var(--ys-font-serif);padding:6px 12px;border:1px solid var(--line);
+  border-radius:7px;white-space:nowrap;cursor:pointer;touch-action:manipulation;
+}
+.wl button:disabled{opacity:.62;cursor:default}
+.wl button:focus-visible,.wl input:focus-visible,.wl textarea:focus-visible{
+  outline:2px solid #993322;outline-offset:2px
+}
+.wl button.wl-main{
+  min-height:43px;background:linear-gradient(145deg,#296357,#153e35);border:1px solid #785330;
+  color:#fff0ca;box-shadow:inset 0 0 0 3px #174538,inset 0 0 0 4px #d8bc7c;padding:8px 16px
+}
+.wl .wl-jump{display:none}
+.wl-letter,.wl-pond{
+  display:flex;flex-direction:column;min-height:0;min-width:0;
+  gap:clamp(12px,1.78dvh,18px);padding:clamp(17px,3.1dvh,31px) clamp(18px,3.15cqw,38px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b09361a1 transparent;
+}
+.wl-letter>*,.wl-pond>*{flex-shrink:0}
+.wl-river{
+  width:100%;height:clamp(108px,20dvh,214px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;
+  box-shadow:0 0 0 2px #fffbef,0 0 0 3px #93602e,0 0 0 7px #c5975e35;
+}
+.wl-river>div:last-child{
+  width:100%;position:relative;padding:18px 21px 16px;color:#fff3d3;
+  background:linear-gradient(0deg,#131914e6,#160e0647 71%,transparent);text-shadow:0 2px 6px #000,0 0 2px #19120d;
+}
+.wl-river h2{
+  font:600 clamp(25px,2.7cqw,33px)/1.25 "Kaiti SC",STKaiti,KaiTi,var(--ys-font-serif);
+  letter-spacing:.16em;margin:4px 0 3px
+}
+.wl-river p{letter-spacing:.05em;font-size:15px}
+.wl-head,.wl-head>*,.wl-tail,.wl-name>div,.wl-entry header,.wl-edit>div,.wl-find,.wl-private{
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+}
+.wl-letter .wl-head{margin-top:7px}
+.wl-head h2,.wl-head h3{font:600 clamp(19px,2cqw,24px)/1.42 var(--ys-font-serif);letter-spacing:.154em}
+.wl-head h2 span,.wl-head h3 span{
+  font:500 15px/1.42 var(--ys-font-serif);color:#8f4326;letter-spacing:.053em
+}
+.wl-private{justify-content:flex-start;color:#79522e;font-size:14px;gap:5px;margin-top:-4px!important}
+.wl-private svg{flex-shrink:0}
+.wl-private.wl-temp{color:#8d301a}
+.wl-find{border-bottom:1px solid var(--line);padding-bottom:10px;gap:13px}
+.wl input,.wl textarea{
+  background:#fffcf2;padding:8px 11px;min-width:0;min-height:40px;margin:0;border:1px solid var(--line);
+  border-radius:6px;font:500 16px/1.37 var(--ys-font-serif);color:#42250f;box-shadow:inset 0 2px 5px #b49a6231;
+}
+.wl input,.wl-edit textarea{flex:1;width:100%}
+.wl-edit textarea{resize:vertical;max-height:180px}
+.wl input::placeholder,.wl textarea::placeholder{color:#765d48}
+.wl-find button{margin-left:auto;font-size:14px}
+.wl-find:has(input[hidden]){padding:0 0 2px}
+.wl-find:has(input[hidden]) button{border:none;padding:0 2px;min-height:31px;color:#8a3d25}
+.wl-list{
+  display:flex;min-height:min-content;flex-direction:column;flex:1;gap:17px;
+  scrollbar-width:thin;scrollbar-color:#b09361a1 transparent;
+}
+.wl-entry{
+  display:flex;flex-direction:column;gap:12px;
+  border-bottom:1px solid var(--sep);padding:5px 0 20px;position:relative
+}
+.wl-entry header{font-weight:500;letter-spacing:.067em;font-size:14px;color:#754724;flex-wrap:wrap}
+.wl-entry header strong{font-weight:600;letter-spacing:.03em;color:var(--dep)}
+.wl-entry header span{display:inline-flex;align-items:center;gap:6px}
+.wl-entry svg{flex-shrink:0}
+.wl-entry header svg{color:#a57732}
+.wl-entry[data-flame=jade] header svg{color:#1c7263}
+.wl-entry[data-flame=ivory] header svg{color:#a29273}
+.wl-entry[data-flame=pink] header svg{color:#b84355}
+.wl-entry blockquote{
+  font:600 clamp(20px,2.23cqw,26px)/1.58 "Kaiti SC",STKaiti,KaiTi,var(--ys-font-serif);
+  letter-spacing:.068em;overflow-wrap:anywhere;white-space:pre-wrap
+}
+.wl-entry footer{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.wl-entry footer [data-rise]{color:var(--henna)}
+.wl-reply{
+  padding:4px 0 4px 16px;border-left:2px solid #bd8954;color:#533216;overflow-wrap:anywhere
+}
+.wl-reply b{color:#944532;font-weight:600;letter-spacing:.08em;font-size:14px}
+.wl-reply p{margin-top:4px;font-size:17px}
+.wl-edit span{margin-right:auto;color:var(--brown);font-size:14px}
+.wl-edit>div{padding-top:6px}
+.wl-list:not(:has(.wl-entry:not([hidden]))){display:none}
+.wl-silent{
+  flex:1;min-height:160px;font-size:16px;color:#734729;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;
+  border-top:1px solid var(--sep);position:relative;isolation:isolate;text-wrap:balance;
+  background:radial-gradient(ellipse at bottom,#ead2a34a,transparent 68%)
+}
+.wl-silent b{font:600 23px/1.35 "Kaiti SC",STKaiti,KaiTi,var(--ys-font-serif);letter-spacing:.18em;color:#65391d}
+.wl-silent:before,.wl-silent:after{
+  content:"";display:block;border-top:1px solid #a37d49;width:37%;border-radius:50%;transform:scaleY(.27);height:11px
+}
+.wl-pond{justify-content:safe space-between}
+.wl .wl-haiku{display:none}
+.wl-glass{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:min(100%,56dvh);align-self:center;aspect-ratio:1.5;border-radius:6px;
+  box-shadow:0 0 0 2px #fbf4cb,0 0 0 3px #ab7a3d,0 0 0 7px #ba925936;background:#0c3c35
+}
+.wl .wl-glass .wl-water{display:block;width:100%;height:100%;padding:0;border:none;overflow:hidden;background:transparent;cursor:crosshair}
+.wl-water canvas{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .22s}
+.wl-water canvas[data-lit]{opacity:1}
+.wl .wl-glass>button:not(.wl-water){
+  position:absolute;top:calc(50% - 21px);padding:0;width:40px;height:42px;border-radius:50%;
+  color:#fff5d7;background:#10241b78;border:1px solid #ffe2ad8c
+}
+.wl [data-prev]{left:10px}
+.wl [data-next]{right:10px}
+.wl-fish{
+  display:flex;justify-content:center;align-items:center;gap:clamp(2px,.33cqw,6px);
+  padding-top:3px;width:100%
+}
+.wl .wl-fish button{
+  border:0;padding:0;min-height:42px;width:43px;box-shadow:none;
+  display:flex;align-items:center;justify-content:center;background:transparent;position:relative;
+}
+.wl-fish i{
+  width:75%;max-width:31px;aspect-ratio:1;display:block;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 12%,#ffede3c2,transparent 33%),var(--spots);
+  box-shadow:0 0 0 1px #b0833b,inset 0 -3px 4px #5b241846,inset 0 1px 2px #fff4b1bb;
+}
+.wl [data-family=kohaku]{--spots:radial-gradient(ellipse at 62% 28%,#d33f13 22%,transparent 25%),radial-gradient(ellipse at 13% 77%,#b33d25 22%,#fff4d7 24%)}
+.wl [data-family=sanke]{--spots:radial-gradient(ellipse at 64% 28%,#4a302b 21%,transparent 25%),radial-gradient(ellipse at 38% 67%,#ca3120 33%,#fff4d7 36%)}
+.wl [data-family=ogon]{--spots:linear-gradient(143deg,#d1912e,#ffdc78 35%,#efb736 56%,#b9711b)}
+.wl [data-family=showa]{--spots:radial-gradient(ellipse at 70% 22%,#fff3d5 13%,transparent 21%),radial-gradient(ellipse at 20% 65%,#d64a1b 28%,#27242b 32%)}
+.wl button[data-fish][aria-pressed=true] i{box-shadow:0 0 0 1px #b0833b,0 0 0 3px #fff6de,0 0 0 5px var(--dep)}
+.wl-name{border-top:1px solid var(--line);padding-top:12px}
+.wl-name .wl-species{justify-content:flex-start;flex-wrap:wrap}
+.wl-name h3{letter-spacing:.14em;font:600 clamp(20px,2.38cqw,28px)/1.25 "Kaiti SC",STKaiti,KaiTi,var(--ys-font-serif);overflow-wrap:anywhere;max-width:100%}
+.wl-name b{color:#955120;font-size:15px;letter-spacing:.052em;font-weight:500}
+.wl-name button[data-edit]{margin-left:auto}
+.wl-name .wl-bio{color:#6d4b29;font-size:15px;letter-spacing:.045em;margin-top:8px}
+.wl-tail{gap:14px}
+.wl-tail span{font-size:15px;color:var(--dep);letter-spacing:.034em;text-wrap:pretty}
+@media(hover:hover){
+  .wl button:hover:enabled:where(:not([aria-pressed=true])){background:#ead8b2af}
+  .wl button.wl-main:hover:enabled{background:#326c59}
+  .wl .wl-glass>button:not(.wl-water):hover:enabled{background:#103c2ff5}
+  .wl .wl-fish button:hover:enabled{background:transparent}
+  .wl button[data-fish]:hover i{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){.wl-water canvas{transition:none}}
+
+@media(min-width:761px) and (max-width:985px),(min-width:525px) and (max-height:640px){
+  .wl{grid-template-columns:minmax(0,52fr) minmax(0,48fr);background-size:96% 100%}
+  .wl-letter,.wl-pond{gap:11px;padding:17px 2.66cqw 24px}
+  .wl-head h2,.wl-head h3{font-size:18px;gap:5px;letter-spacing:.075em}
+  .wl .wl-head button,.wl-entry footer button,.wl-tail button.wl-main{min-height:39px;font-size:14px;padding:6px 10px;gap:5px}
+  .wl .wl-private,.wl .wl-bio,.wl-tail span{font-size:14px;letter-spacing:0}
+  .wl-name h3{font-size:22px;letter-spacing:.04em}
+  .wl-river p{font-size:14px;letter-spacing:0}
+  .wl-pond .wl-glass{max-width:min(100%,52dvh)}
+  .wl .wl-fish button{width:35px;min-height:36px}
+  .wl-fish{gap:1px}
+  .wl-name b{font-size:14px}
+  .wl-entry footer{gap:7px}
+  .wl-entry header{gap:4px;font-size:13px;letter-spacing:0}
+}
+@media(min-width:525px) and (orientation:landscape) and (max-width:760px){
+  dialog.ys-dialog.handbook:has(.wl){inline-size:calc(100dvw - 12px)}
+}
+@media(min-width:525px) and (max-height:610px){
+  .wl-letter,.wl-pond{padding:12px 2.3cqw 15px;gap:8px}
+  .wl .wl-head{margin-top:1px}
+  .wl-river{height:23.8dvh}
+  .wl-river>div:last-child{padding:6px 14px}
+  .wl .wl-name{padding-top:6px}
+  .wl .wl-name .wl-bio{margin-top:1px;font-size:13px}
+  .wl .wl-private{font-size:13px;margin-top:0!important}
+  .wl .wl-find{padding-bottom:6px}
+  .wl .wl-silent{min-height:90px;gap:4px;font-size:14px}
+  .wl .wl-silent b{font-size:18px}
+  .wl .wl-river h2{font-size:21px;margin-bottom:1px}
+  .wl .wl-head button,.wl-entry footer button,.wl-tail button.wl-main{min-height:36px}
+  .wl-pond{gap:5px;padding-top:8px;padding-bottom:8px}
+  .wl-name button[data-edit]{min-height:35px}
+  .wl .wl-glass{max-width:min(100%,72dvh);aspect-ratio:2.19}
+  .wl .wl-glass>button:not(.wl-water){width:34px;height:37px;top:calc(50% - 18px)}
+  .wl [data-prev]{left:3px}
+  .wl [data-next]{right:3px}
+  .wl-fish{padding:0}
+}
+@media(min-width:525px) and (orientation:landscape) and (max-width:760px){
+  .wl-letter,.wl-pond{padding-inline:12px;gap:9px}
+  .wl .wl-head{gap:5px}
+  .wl .wl-head h2,.wl .wl-head h3{font-size:16px;letter-spacing:.01em;gap:4px}
+  .wl .wl-head h2 span,.wl .wl-head h3 span{font-size:13px}
+  .wl .wl-river{height:21dvh;min-height:62px}
+  .wl .wl-river p{font-size:12px}
+  .wl .wl-head button,.wl .wl-entry footer button,.wl-tail button.wl-main,.wl .wl-name button{font-size:13px;padding:6px 9px;gap:2px}
+  .wl .wl-head svg,.wl-entry footer svg,.wl-tail button svg,.wl-name button svg{display:none}
+  .wl .wl-name h3{font-size:18px}
+  .wl .wl-species{gap:3px}
+  .wl .wl-species b,.wl-tail span{font-size:13px}
+  .wl .wl-fish button{min-height:32px}
+  .wl .wl-glass{max-width:100%;aspect-ratio:2.15}
+  .wl .wl-entry footer button{min-width:91px}
+  .wl .wl-id,.wl-edit>div,.wl-tail{gap:5px}
+  .wl .wl-entry{gap:8px}
+  .wl .wl-entry blockquote{font-size:18px}
+  .wl .wl-entry header time,.wl .wl-entry header strong{font-size:12px}
+  .wl .wl-silent{min-height:79px}
+}
+@media(max-width:760px) and (min-height:521px),(max-width:524px){
+  .wl{
+    display:flex;flex-direction:column;gap:0;
+    background:linear-gradient(90deg,#ead8b7,#fff4db 6%,#fff7e5 85%,#f4e6ca)
+  }
+  .wl .wl-jump{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--sep);padding:5px 8px;gap:6px}
+  .wl-jump button{font-size:15px;border:1px solid transparent;min-height:39px}
+  .wl-jump button[aria-pressed=true]{background:#164b40;color:#fff0c3}
+  .wl[data-side=paper] .wl-pond,.wl[data-side=pond] .wl-letter{display:none}
+  .wl-letter,.wl-pond{padding:18px 5.1cqw;gap:clamp(10px,1.81dvh,22px);flex:1}
+  .wl-river{height:clamp(99px,20.11dvh,212px)}
+  .wl-river>div:last-child{padding:18px 13px 11px}
+  .wl-river h2{font-size:24px}
+  .wl-river p{font-size:14px;letter-spacing:.024em}
+  .wl .wl-head{gap:6px}
+  .wl-head h2,.wl-head h3{font-size:19px;letter-spacing:.085em}
+  .wl .wl-head button,.wl-tail button.wl-main{min-height:42px;gap:4px;font-size:14px;padding-inline:12px}
+  .wl .wl-private{font-size:14px}
+  .wl .wl-entry{gap:10px}
+  .wl .wl-entry header{font-size:13px;letter-spacing:0;gap:5px}
+  .wl .wl-entry blockquote{font-size:21px}
+  .wl-entry footer{gap:8px;justify-content:space-between}
+  .wl-entry footer button{font-size:14px;min-height:43px;gap:3px;padding-inline:8px}
+  .wl-pond{justify-content:flex-start}
+  .wl .wl-haiku{display:block;margin:auto;color:#774829;letter-spacing:.058em;font:500 17px/1.5 "Kaiti SC",STKaiti,KaiTi,var(--ys-font-serif);text-wrap:balance;text-align:center;max-width:86%}
+  .wl .wl-haiku:before{content:"";display:block;height:5px;width:5px;background:#b88846;transform:rotate(45deg);margin:0 auto 12px}
+  .wl .wl-haiku:after{content:"";display:block;height:5px;width:5px;background:#b88846;transform:rotate(45deg);margin:12px auto 0}
+  .wl-name h3{font-size:24px;letter-spacing:.05em}
+  .wl .wl-fish button{min-height:38px;width:38px}
+  .wl .wl-fish button i{max-width:26px;width:69%}
+  .wl .wl-tail{margin-top:0;padding:11px 0 6px;border-top:1px solid var(--line);gap:8px}
+  .wl-name .wl-bio,.wl-tail span{font-size:14px;letter-spacing:.024em}
+}
+@media(max-width:368px){
+  .wl-letter,.wl-pond{padding:13px;gap:11px}
+  .wl .wl-head h3,.wl .wl-head h2{font-size:17px;letter-spacing:.033em}
+  .wl .wl-head>*,.wl .wl-entry footer{gap:4px}
+  .wl .wl-head button,.wl .wl-entry footer button,.wl-tail button.wl-main{font-size:14px;padding-inline:8px}
+  .wl .wl-entry header svg,.wl-entry footer svg,.wl-tail button svg{display:none}
+  .wl .wl-private{font-size:13px;margin:0!important}
+  .wl .wl-fish{gap:1px}
+  .wl .wl-fish button{width:35px}
+  .wl .wl-river p,.wl .wl-name b,.wl .wl-name .wl-bio{font-size:13px}
+  .wl .wl-name h3{font-size:20px}
+  .wl .wl-name button{font-size:14px;padding-inline:8px}
+  .wl .wl-id,.wl .wl-edit>div{gap:4px}
+  .wl .wl-silent{min-height:124px;font-size:14px}
+  .wl .wl-silent b{font-size:19px}
+}
+
+@media(min-width:525px) and (max-height:365px){
+  .wl .wl-pond{gap:4px;padding-block:5px}
+  .wl .wl-glass{width:100%;aspect-ratio:2.35;max-width:min(100%,77dvh);margin:4px 0}
+  .wl .wl-pond .wl-bio{display:none}
+  .wl .wl-name{padding-top:1px;border:none}
+  .wl .wl-name button,.wl .wl-head button,.wl-tail button.wl-main{min-height:33px}
+  .wl .wl-fish button{min-height:30px}
+}
+@media(max-width:760px) and (min-height:521px) and (max-height:760px),(max-width:524px) and (max-height:760px){
+  .wl .wl-haiku{display:none}
+  .wl .wl-pond{padding:10px 13px;gap:9px;justify-content:safe space-between}
+  .wl .wl-pond .wl-glass{width:100%;max-width:min(100%,48dvh);aspect-ratio:1.82}
+  .wl .wl-pond .wl-bio{font-size:13px;margin-top:5px}
+  .wl .wl-tail{padding:7px 0 0;gap:8px}
+  .wl .wl-tail span{font-size:13px}
+  .wl .wl-name{padding-top:6px}
+  .wl .wl-name button{min-height:36px}
+}
+@media(max-width:524px) and (max-height:625px){
+  .wl .wl-pond{gap:5px}
+  .wl .wl-pond .wl-glass{aspect-ratio:1.757}
+  .wl .wl-pond .wl-bio{font-size:12px;letter-spacing:0}
+  .wl .wl-head button,.wl-tail button.wl-main{min-height:39px}
+}

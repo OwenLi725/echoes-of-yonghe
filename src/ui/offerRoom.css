@@ -1,0 +1,44 @@
+.offerings .nv-dock{gap:10px;padding:13px 19px;min-width:min(352px,calc(100% - 30px))}
+.offerings .nv-nav button{min-width:72px}
+.offerings:not([data-view="incense"]) .of-course{display:none}
+.of-course,.of-next{display:flex;align-items:center;width:100%;justify-content:space-between;gap:16px}
+.of-course{gap:0;font-size:13px;color:#d3d3c6;letter-spacing:.1em}
+.of-course span{display:flex;align-items:center;white-space:nowrap}
+.of-course span+span{flex:auto}
+.of-course span+span:before{content:"";height:1px;flex:auto;background:#d7b76b52;margin:0 9px}
+.of-course span[data-state="present"]{color:#ffdb8c;text-shadow:0 0 11px #ffc75862}
+.of-course span[data-state="present"]:after{content:"";width:5px;height:5px;background:#ffdc9b;transform:rotate(45deg);margin-left:5px}
+.of-course span[data-state="passed"]{color:#c2e4bf}
+.of-course span[data-state="passed"]:after{content:"";width:5px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:-3px 0 0 5px}
+.offerings .nv-dock p{text-align:left}
+.offerings .of-next button{min-height:43px;min-width:97px;margin:0}
+.offerings .of-next button[aria-disabled=true]{
+  cursor:default;color:#ffe6bd;border-color:#d6bb86b0;
+  background:linear-gradient(90deg,#833923 var(--of-progress,0%),#331c16 var(--of-progress,0%))
+}
+@media(max-width:865px){
+  .offerings .nv-head{grid-template-columns:1fr auto;align-items:center;padding-inline:12px}
+  .offerings .nv-head h2{font-size:17px}
+  .offerings .nv-nav{grid-column:1/-1;grid-row:2;justify-self:center}
+  .offerings .nv-nav button{min-width:54px}
+  .offerings .nv-dock{min-width:min(322px,calc(100% - 18px));padding:12px 14px}
+  .offerings .of-next button{min-width:76px;font-size:14px;padding:8px}
+  .of-course{font-size:12px}
+  .of-next{gap:6px}
+  .offerings .nv-dock p{font-size:13px;max-width:16em}
+}
+@media(max-height:529px){
+  .offerings .nv-head{grid-template-columns:1fr auto 1fr;top:6px;align-items:center}
+  .offerings .nv-head h2{font-size:15px;letter-spacing:.12em}
+  .offerings .nv-nav{grid-column:auto;grid-row:auto;padding:3px}
+  .offerings .nv-dock{padding:7px 12px;bottom:6px;min-width:301px}
+  .offerings .of-next button{min-height:39px;min-width:81px}
+  .offerings .nv-dock p{max-width:none}
+  .of-course{display:none}
+}
+@media(max-height:529px) and (max-width:559px){
+  .offerings .nv-head{grid-template-columns:auto auto;padding-inline:7px;gap:4px}
+  .offerings .nv-head h2{display:none}
+  .offerings .nv-nav button{min-width:42px;font-size:13px;padding:5px 4px}
+  .offerings .nv-actions button{min-width:37px;min-height:37px;padding:5px}
+}

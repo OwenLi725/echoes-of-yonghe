@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' blob:; connect-src 'none'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#f5eee0" />
+    <link rel="icon" href="data:,">
+    <title>雍和拾音 · Echoes of Yonghe</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <section id="arrival" aria-label="雍和拾音">
+      <div class="ys-entry-scroll" aria-hidden="true">
+        <svg width="0" height="0" focusable="false"><defs>
+          <symbol id="ys-entry-leaf" viewBox="0 0 68 76">
+            <path fill="#d78b27" stroke="#eeb751" stroke-width="2" d="M36 55C29 47 14 49 3 36L5 30 3 23 9 21 14 13 20 14 27 6 34 6 40 1 40 14 46 4 55 10 61 9 61 14 66 17 64 28Q60 38 36 55Z"/>
+            <path fill="#ffcf60" d="M36 54 6 23 12 19 18 12 24 14 28 8 36 6 40 2 39 20 47 6 54 10 48 18 62 13 64 23Q50 30 36 54"/>
+            <path fill="none" stroke="#97511e" stroke-width="1.2" d="M31 73Q43 54 23 18M36 53 38 19M37 50 55 16M35 47 13 29"/>
+          </symbol>
+        </defs></svg>
+        <svg viewBox="0 0 68 76" class="ys-entry-leaf l1"><use href="#ys-entry-leaf"/></svg>
+        <svg viewBox="0 0 68 76" class="ys-entry-leaf l2"><use href="#ys-entry-leaf"/></svg>
+        <svg viewBox="0 0 68 76" class="ys-entry-leaf l3"><use href="#ys-entry-leaf"/></svg>
+        <svg viewBox="0 0 68 76" class="ys-entry-leaf l4"><use href="#ys-entry-leaf"/></svg>
+      </div>
+      <div class="ys-entry-front">
+        <h1>雍和拾音</h1>
+        <div class="ys-entry-stages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <small role="status" aria-live="polite">正在展开画卷</small>
+      </div>
+      <a href="" id="arrival-retry">等得太久？重新进入</a>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

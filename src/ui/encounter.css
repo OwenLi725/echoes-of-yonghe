@@ -1,0 +1,266 @@
+/* Let the visitor stand in the courtyard. The sheet and its controls
+   keep the same position while the person speaks or handles a prop. */
+body:has(dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]) :is(.ys-hud,#ys-label-layer,.ys-joystick,.ys-touch-pad,.ej-track){visibility:hidden}
+body:has(dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]) #ys-canvas{
+  filter:blur(clamp(3px,.58dvw,10px));transform:scale(1.04);
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]){
+  --page:min(46dvw,594px);--edge:max(4dvw,calc((100dvw - 1330px)/2));--frame:#caab70;
+  inline-size:100dvw;max-inline-size:none;block-size:100dvh;max-block-size:none;
+  margin:0;padding:0;inset:0;
+  background:transparent;color:#1e362f;box-shadow:none;border:0;border-radius:0;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  font-family:var(--ys-font-serif);isolation:isolate;
+  transition:opacity .18s;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]{
+  display:flex;align-items:flex-end;justify-content:center;flex-direction:column;
+  padding:5dvh var(--edge) max(4dvh,env(safe-area-inset-bottom)) 0;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]::backdrop{
+  background:linear-gradient(0deg,#1710069e,transparent 52%,#21130728),
+    linear-gradient(103deg,#251e1319 15%,#060c14a6);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) :is(.ys-dialog-head,.ys-dialog-body){
+  z-index:1;position:relative;width:var(--page);box-sizing:border-box;
+  border:1px solid #c59f61;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-head{
+  background:linear-gradient(116deg,#163630,#275449 70%,#153530);
+  border-radius:16px 16px 0 0;
+  padding:17px 19px 16px 31px;
+  box-shadow:inset 0 4px #163630,inset 0 5px #eed2a268;
+  border-bottom:3px double var(--frame);gap:8px;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-title{
+  color:#ffe5b2;letter-spacing:.09em;font-size:clamp(21px,2.2dvw,29px);
+  text-shadow:0 2px #0004;font-weight:600;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-title::before{
+  content:"";width:11px;height:11px;transform:rotate(45deg);margin:0 8px 0 2px;
+  background:#bb4930;border:1px solid #ffde90;
+  box-shadow:0 0 0 3px #163630,0 0 0 4px #ccab69;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-body{
+  background:
+    repeating-linear-gradient(#fbdfa416 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 49% 15%,#fff9e8,#f7eed6 69%,#edddb6);
+  box-shadow:0 18px 40px #1b0d0840,inset 0 0 0 5px #f6e8c8,inset 0 0 0 6px #c59f618d;
+  border-top:0;border-radius:0 0 16px 16px;
+  padding:21px 32px 28px;gap:24px;
+  min-height:0;overflow-y:auto;overflow-x:hidden;
+  color:#332617;
+}
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-close{
+  background:transparent;color:#ffdf9e;border:0;box-shadow:none;min-height:42px;min-width:42px;
+}
+.yc-figure{
+  position:absolute;pointer-events:none;bottom:0;left:calc((100dvw - var(--edge) - var(--page))/2);
+  width:min(93dvh,66dvw,1070px);aspect-ratio:1;transform:translateX(-50%);
+}
+.yc-figure canvas{width:100%;height:100%;display:block;pointer-events:auto;touch-action:none}
+dialog[data-mode=cat] .yc-figure canvas{cursor:grab}
+dialog[data-mode=cat] .yc-figure canvas:active{cursor:grabbing}
+dialog[data-mode=cat] .yc-figure{width:min(87dvh,59dvw)}
+.yc-story {line-height:1.75;font-size:clamp(16px,1.36dvw,20px);text-wrap:pretty;letter-spacing:.024em}
+.yc-story p{margin:0 0 .725em}
+.yc-story p:last-child{margin-bottom:0}
+.yc-story .yc-role{
+  font:600 14px/1.47 var(--ys-font-serif);letter-spacing:.15em;color:#966329;
+  display:flex;align-items:center;gap:14px;margin-bottom:.97em;
+}
+.yc-role::after{content:"";height:1px;flex:1;background:linear-gradient(to right,#a16e35ac,#dcb97218)}
+.yc-story .yc-first{font-size:1.22em;color:#173e33;font-weight:600;line-height:1.55}
+.yc-aside{font-size:.93em;color:#79512d;border-inline-start:2px solid #b88b52;padding-left:.77em}
+.yc-responses {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.yc-responses button{
+  margin:0;padding:9px 16px;border:1px solid #a18154;border-radius:8px;
+  color:#3c3021;font-size:16px;font-family:inherit;font-weight:600;
+  background:#fff8e280;letter-spacing:.046em;
+  min-height:max(43px,var(--target-size));box-shadow:none;
+}
+dialog.ys-dialog .yc-responses button:is(.ys-btn-primary,[data-stroll]){
+  color:#fff2ca;border-color:#19362f;background:linear-gradient(#29564d,#143831);
+  box-shadow:inset 0 0 0 2px #1f443c,inset 0 0 0 3px #dbbd8580;
+}
+dialog.ys-dialog .yc-responses button[data-stroll]{background:linear-gradient(#a7402b,#85321f);border-color:#733222;box-shadow:inset 0 0 0 2px #8f3622,inset 0 0 0 3px #ffdfa576}
+.yc-responses button:hover{filter:brightness(1.1)}
+.yc-responses button:focus-visible{outline:2px solid #be7728;outline-offset:2px}
+@media(max-width:968px),(max-height:590px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]){--page:52dvw;--edge:max(12px,2dvw,env(safe-area-inset-right))}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-head{padding:10px 7px 8px 22px;border-radius:11px 11px 0 0}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-body{padding:15px 21px 18px;gap:15px}
+  .yc-story{font-size:15px;line-height:1.54}
+  .yc-story .yc-first{font-size:17px}
+  .yc-story .yc-role{font-size:13px;margin-bottom:.63em}
+  .yc-responses{gap:8px}
+  .yc-responses button{font-size:14px;padding:6px 10px;letter-spacing:.02em}
+}
+@media(max-height:466px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]{padding-block:9px max(9px,env(safe-area-inset-bottom))}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-head{padding-block:6px 3px}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-body{padding:10px 16px 14px;gap:11px}
+  .yc-story{font-size:14px;line-height:1.49}
+  .yc-story .yc-role,.yc-story p:not(:last-child){margin-bottom:.42em}
+  .yc-story .yc-first{font-size:16px}
+}
+@media(max-height:395px) and (max-width:690px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]){--page:56dvw}
+}
+@media(max-aspect-ratio:6/5) and (min-height:450px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]){--page:min(94dvw,641px);--edge:0px}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat])[open]{align-items:center;justify-content:flex-end;padding:0 0 max(2dvh,env(safe-area-inset-bottom))}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-body{max-height:41dvh}
+  .yc-figure,dialog[data-mode=cat] .yc-figure{
+    position:relative;transform:none;bottom:auto;left:auto;
+    flex:1;width:100%;aspect-ratio:auto;container-type:size;
+  }
+  .yc-figure canvas{
+    position:absolute;left:50%;bottom:0;transform:translate(-50%,18%);
+    height:min(118cqh,136dvw);width:auto;aspect-ratio:1;
+  }
+  /* The tassel, bell and measuring square hang below the hand. Keep the
+     bottom of that portrait above the page through each question. */
+  .yc-figure[data-carry] canvas{
+    height:min(100cqh,128dvw);transform:translate(-50%,0);
+  }
+  dialog[data-mode=cat] .yc-figure canvas{transform:translate(-50%,5%);height:min(106cqh,112dvw)}
+}
+@media(max-width:422px){
+  .yc-responses button{padding-inline:8px;font-size:14px}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-head{padding-left:17px;gap:3px}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-title{font-size:18px;letter-spacing:.04em}
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-title::before{width:8px;height:8px;margin-inline-end:2px}
+  .yc-story{font-size:15px}
+  .yc-story .yc-first{font-size:16px}
+}
+.yc-notes {
+  display:flex;gap:12px;margin:.6rem 0 .24rem;
+  padding:4px 0;
+  background:linear-gradient(#c1a57281,#c1a57281) center / 100% 1px no-repeat;
+}
+.yc-notes span {
+  border-radius:50%;color:#fff4d5;border:1px solid #aa8c59;
+  background:#204443;display:grid;place-items:center;
+  font:600 18px/1 var(--ys-font-serif);
+  width:clamp(34px,9vw,42px);aspect-ratio:1;
+}
+.yc-notes .sounding {
+  color:#422517;background:#ffdaa1;box-shadow:0 0 13px #f1bd664a;
+}
+.yc-lesson button[hidden]{display:none}
+dialog.ys-dialog .yc-lesson button.ys-btn-primary:disabled {opacity:1;cursor:default;color:#ffe0a3;background:#163734;box-shadow:none}
+dialog.ys-dialog .yc-lesson:has(button:last-child:not([hidden])) button:nth-child(2) {
+  background:#fff8e6;color:#3c3021;
+}
+@media(max-width:422px){
+  .yc-lesson {gap:6px}
+  .yc-lesson button{padding-inline:7px;font-size:14px;letter-spacing:0}
+}
+
+@media(max-width:425px),(max-height:451px){
+  .yc-responses.yc-stone{gap:5px;flex-wrap:wrap}
+  .yc-responses.yc-stone button{font-size:14px;padding-inline:8px;letter-spacing:0}
+}
+
+dialog.ys-dialog .ys-dialog-head button.yc-sitting{
+  margin:0 8px 0 auto;display:flex;align-items:center;gap:7px;
+  min-height:42px;padding:0 14px;cursor:pointer;font:600 15px/1.2 var(--ys-font-serif);
+  color:#ffdf9e;border:1px solid #dabb8280;border-radius:20px;
+  background:#fff4cc08;box-shadow:none;letter-spacing:.08em;
+}
+dialog.ys-dialog .ys-dialog-head button.yc-sitting+form{margin-left:0}
+dialog.ys-dialog .ys-dialog-head button.yc-sitting:hover{background:#ffde9b19}
+dialog.ys-dialog .ys-dialog-head button.yc-sitting:focus-visible{outline:2px solid #ffe39e}
+@media(max-width:365px){
+  dialog.ys-dialog .ys-dialog-head button.yc-sitting{padding:0 9px;gap:5px;font-size:14px;margin-right:3px}
+}
+
+dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .yc-story{
+  min-block-size:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#94643c66 transparent;
+}
+.yc-responses{flex-shrink:0}
+@media (max-width:440px) and (max-height:698px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]) .ys-dialog-body{
+    padding:11px 16px 14px;gap:10px;max-height:48dvh;
+  }
+  .yc-story{font-size:14px;line-height:1.5}
+  .yc-story .yc-role,.yc-story p:not(:last-child){margin-bottom:.41em}
+}
+
+/* All three replies share a text area. A question can be answered twice
+   on a phone without moving the reader's hand or reframing the face. */
+.yc-story:has(.yc-ask){display:flex;flex-direction:column;overflow:hidden}
+.yc-story .yc-role:has(.yc-ask){margin-block:0 10px;flex-shrink:0}
+.yc-role::after{order:1}
+.yc-role .yc-ask{
+  order:2;display:flex;align-items:center;gap:8px;justify-content:center;
+  border:1px solid #b4784567;padding:3px 13px;min-height:42px;
+  border-radius:25px;box-shadow:none;background:#f1dbb354;
+  cursor:pointer;letter-spacing:.024em;font:600 15px/1.35 var(--ys-font-serif);
+  color:#913f21;white-space:nowrap;flex:none;
+}
+.yc-ask::before{
+  content:"";width:10px;height:10px;border:1px solid currentColor;
+  background:#a4482a;box-shadow:inset 0 0 0 2px #ffe8ce;transform:rotate(45deg)
+}
+.yc-ask:hover{background:#eed5a9}.yc-ask:focus-visible{outline:2px solid #a66234;outline-offset:-3px}
+.yc-turns{display:grid;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#94643c66 transparent}
+.yc-turns>div{grid-area:1/1;align-self:start}
+.yc-turns>div[aria-hidden=true]{visibility:hidden;pointer-events:none;user-select:none}
+.yc-echo{color:#964524;font-size:.892em;letter-spacing:.04em}
+@media(max-width:860px),(max-height:475px){
+  .yc-story .yc-role:has(.yc-ask){margin:0 0 7px;gap:6px}
+  .yc-role .yc-ask{font-size:14px;padding:4px 10px;min-height:39px}
+  .yc-story .yc-role{letter-spacing:.05em}
+}
+@media(max-width:365px),(max-height:375px) and (max-width:640px){
+  .yc-story .yc-role:has(.yc-ask){margin-top:0;gap:3px;font-size:12px}
+  .yc-role .yc-ask{font-size:13px;gap:5px;padding:2px 8px}
+  .yc-ask::before{width:8px;height:8px}
+}
+
+@media(max-width:640px) and (max-height:345px){
+  dialog.ys-dialog:is([data-mode=npc],[data-mode=cat]){--page:57.8dvw}
+  .yc-story .yc-role:has(.yc-ask){margin-bottom:4px}
+  .yc-turns p:not(:last-child){margin-bottom:.28em}
+  .yc-responses{gap:5px}
+  .yc-responses button{padding-inline:8px}
+}
+@media(max-width:365px){
+  .yc-responses:has(> :nth-child(3)){gap:4px}
+  .yc-responses:has(> :nth-child(3)) button{padding-inline:5px;letter-spacing:0}
+}
+
+/* The four cat actions stay together at the foot of the page. Allocate
+   by label length so an extra action never becomes a second, moving row. */
+dialog.ys-dialog[data-mode=cat] .yc-responses:has([data-crouch]):has(> :nth-child(4)){
+  display:grid;grid-template-columns:1fr 1.24fr 1.24fr 1fr;
+  gap:clamp(4px,1.1dvw,9px);width:min(100%,436px);align-self:flex-end;
+}
+dialog.ys-dialog[data-mode=cat] .yc-responses:has([data-crouch]):has(> :nth-child(4)) button{
+  min-width:0;white-space:nowrap;padding-inline:0;letter-spacing:0;
+}
+@media(aspect-ratio > 6/5) and (max-width:543px){
+  dialog.ys-dialog[data-mode=cat]{
+    --page:max(286px,57.8dvw);
+  }
+  dialog.ys-dialog[data-mode=cat] .yc-figure{
+    width:min(87dvh,59dvw,calc((100dvw - var(--page) - var(--edge))*1.275));
+  }
+}
+@media(max-aspect-ratio:6/5) and (max-height:449px), (max-width:444px) and (max-height:370px){
+  dialog.ys-dialog[data-mode=cat]{--page:94dvw}
+  dialog.ys-dialog[data-mode=cat][open]{
+    align-items:center;justify-content:flex-end;padding:0 0 max(6px,env(safe-area-inset-bottom));
+  }
+  dialog.ys-dialog[data-mode=cat] .ys-dialog-body{max-height:45dvh}
+  dialog.ys-dialog[data-mode=cat] .yc-figure{
+    position:relative;transform:none;bottom:auto;left:auto;flex:1;
+    width:100%;aspect-ratio:auto;container-type:size;
+  }
+  dialog.ys-dialog[data-mode=cat] .yc-figure canvas{
+    position:absolute;left:50%;bottom:0;transform:translate(-50%,6%);height:107cqh;width:auto;aspect-ratio:1;
+  }
+}

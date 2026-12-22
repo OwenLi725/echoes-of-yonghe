@@ -1,0 +1,85 @@
+body:has(dialog[open]:is([data-mode=wish],[data-mode=letter])) :is(.ys-hud,#ys-label-layer,.ys-joystick,.ys-touch-pad){visibility:hidden}
+dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]){
+  --thread:#b59358;
+  margin:auto max(6vw,env(safe-area-inset-right)) auto auto;
+  width:min(448px,46vw);max-width:none;max-height:calc(100dvh - 28px);
+  color:#412a17;isolation:isolate;
+  background:linear-gradient(117deg,#fff8e8f2,#f2dfbff7),var(--letter-fibres,none) left bottom/200% 200%;
+  border:1px solid #fff1c7;border-radius:15px;
+  box-shadow:inset 0 0 0 5px #fff1d9,inset 0 0 0 6px #b28e4daf,0 10px 54px #03151058;
+}
+dialog.ys-dialog.ys-dialog:is([data-mode=wish],[data-mode=letter])::backdrop{
+  background:linear-gradient(90deg,transparent 35%,#152c3170);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-head{
+  border-bottom:1px solid #ae854d75;padding:19px 0 13px;margin:0 25px;background:none;
+}
+dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-title{
+  color:#263f35;font:700 23px/1.35 var(--ys-font-serif);letter-spacing:.13em;
+}
+dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-title:before{
+  content:"愿";background:#a43522;font-size:14px;padding:.19em .16em .19em .33em;
+  color:#ffe9bd;border-radius:4px;box-shadow:inset 0 0 0 1px #9b3021,inset 0 0 0 2px #ffdbacb8;
+}
+dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-close{
+  color:#58422d;border:1px solid #b09b7266;min-inline-size:38px;min-block-size:38px;
+}
+dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-body{display:block;padding:18px 25px 25px}
+.paper-letter{display:grid;gap:14px;color:#4e351c;font-family:var(--ys-font-serif)}
+.letter-label,.letter-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.letter-label{font-weight:600;letter-spacing:.04em;font-size:15px}
+.letter-label small,.letter-ink{color:#846744;font:13px var(--ys-font-serif)}
+.paper-letter textarea,.paper-letter blockquote{
+  display:block;width:100%;resize:none;border:0;padding:7px 13px 10px;margin:0;border-radius:6px;box-sizing:border-box;
+  background:repeating-linear-gradient(transparent 0 31px,#b1976852 31px 32px) 0 4px,#fffaf1b3;
+  box-shadow:0 0 0 1px #ab8a5552;
+  font:16px/32px var(--ys-font-serif);letter-spacing:.05em;overflow-wrap:anywhere;
+  color:#342616;white-space:pre-wrap;
+}
+.paper-letter blockquote{min-height:119px}
+.paper-letter textarea::placeholder{color:#977e64}
+.letter-styles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.letter-styles button{
+  display:grid;justify-items:center;gap:6px;min-width:0;white-space:nowrap;min-height:70px;
+  padding:8px 1px;background:transparent;border:1px solid #b87a4255;color:#5c3c1e;
+  font:600 14px var(--ys-font-serif);border-radius:7px;
+}
+.letter-styles button:hover,.letter-actions button:first-child:hover{background-color:#fffbec}
+.letter-styles button[aria-pressed=true]{border-color:#a93e28;background:#fff7db;box-shadow:inset 0 0 0 1px #a93e28}
+.letter-styles svg{width:36px;color:var(--petal)}
+.paper-letter p{margin:0;color:#6d5133;font:13px/1.67 var(--ys-font-serif);text-align:start}
+.letter-actions button{flex:1;min-height:45px;font:600 15px var(--ys-font-serif)}
+.letter-actions button:first-child{background:none;color:#68462a;border-color:#99633b77}
+@media(max-width:765px){
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]){width:min(393px,56vw);margin-right:max(12px,env(safe-area-inset-right))}
+}
+@media(max-aspect-ratio:9/10){
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]){
+    margin:auto auto max(13px,env(safe-area-inset-bottom));width:min(423px,calc(100dvw - 22px));max-height:72dvh;
+  }
+  dialog.ys-dialog.ys-dialog:is([data-mode=wish],[data-mode=letter])::backdrop{background:linear-gradient(180deg,transparent 31%,#18302e6e)}
+}
+@media(max-width:765px),(max-height:610px){
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-head{margin:0 16px;padding:11px 0 6px}
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-title{font-size:19px}
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-body{padding:11px 16px 16px}
+  .paper-letter{gap:9px}
+  .letter-styles{gap:4px}
+  .letter-styles button{font-size:12px;min-height:54px;gap:4px;padding:5px 0}
+  .letter-styles svg{width:29px}
+  .paper-letter p{font-size:12px}
+  .paper-letter textarea,.paper-letter blockquote{line-height:26px;padding:5px 7px 7px;background-size:100% 26px;
+    background-image:linear-gradient(transparent 24px,#b1976852 25px)}
+  .letter-actions button{min-height:40px;font-size:14px}
+}
+@media(max-height:450px){
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]){width:min(437px,61vw);margin-right:max(8px,env(safe-area-inset-right));max-height:calc(100dvh - 12px)}
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-head{padding:6px 0 3px}
+  dialog.ys-dialog:is([data-mode=wish],[data-mode=letter]) .ys-dialog-body{padding-top:5px;padding-bottom:10px}
+  .paper-letter textarea{height:63px}
+  .paper-letter{gap:5px}
+  .paper-letter p{line-height:1.38}
+  .letter-styles button{padding:3px;min-height:39px}
+  .letter-styles svg{width:20px}
+  .letter-actions button{min-height:34px;padding-block:5px}
+}
